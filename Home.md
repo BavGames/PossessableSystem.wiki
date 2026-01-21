@@ -18,52 +18,58 @@ Welcome to the Possessable System wiki!
 
 [![](https://markdown-videos-api.jorgenkh.no/youtube/WS4kIVgAY-w?width=520&height=300&duration=500)](https://www.youtube.com/watch/WS4kIVgAY-w)
 
----
 
-### Key Features
+## Technical Details
 
-* **Directional Damage Indicators**
-  Displays the direction of incoming damage based on the attacker’s world position.
+* **Engine Compatibility:** Unreal Engine 5.0 – 5.4+
+* **Platform Support:** Windows (tested), other platforms should work but are untested
+* **Network Support:** Fully supported (Server-authoritative, Multiplayer & Single Player)
+* **Programming Language:** C++ (with full Blueprint integration)
+* **Blueprint Support:** Yes (BlueprintCallable / BlueprintAssignable APIs)
+* **Replication:** Yes (server-authoritative seat, enter/exit, and possession logic)
+* **Multiplayer Ready:** Yes (Listen Server & Dedicated Server compatible)
 
-* **Multiplayer Ready (Owning Client Safe)**
-  UI events are forwarded only to the owning client, ensuring correct behavior in networked games.
+### Core Features
 
-* **Widget Pooling System**
-  Reuses indicator widgets to prevent unnecessary widget creation and avoid runtime performance spikes.
+* Seat-based possessable system (vehicles, mounts, chairs, etc.)
+* Supports **Attach Only** and **Pawn Possess** modes
+* Deterministic seat indexing using Seat IDs
+* Multiple occupants support (driver + passengers)
+* Driver seat handling with automatic possess/unpossess
+* Client-side prediction for entering seats (no RPC spam)
+* Server-authoritative enter/exit validation
+* Safe fallback logic for missed animation notifies
+* Seat switching at runtime
+* Optional animation-driven enter/exit (Montage + Notify based)
+* MoveComponentTo based enter/exit transitions
+* Exit direction control (Default, Left, Right, Front, Back, or Custom Point)
+* Character scaling override per seat
+* Seat-based animation, blendspace, and IK support
+* Control input forwarding for Attach Only vehicles
+* Clean detach and state restoration on exit
 
-* **DamageType-Based Customization**
-  Easily customize icons, colors (single or random), and sounds per damage type using a dedicated `DamageIndicatorType`.
+### Components Included
 
-* **Blueprint Friendly Design**
-  Core logic runs in C++, while visuals and animations can be fully implemented and customized in Blueprint.
+* `PossessableComponent`
+* `PossessableSeatComponent`
+* `CharacterSeatHandler`
+* `PossessableControlComponent`
+* `PossessablePoint`
 
-* **Respawn & Edge-Case Safe**
-  Handles respawn scenarios and edge cases gracefully without creating duplicate UI elements or stale state.
+### Intended Use Cases
 
-* **Controlled and Limited UI Creation**
-  The maximum number of on-screen indicators can be limited to maintain readability and performance.
+* Vehicles
+* Rideable animals
+* Turrets
+* Chairs / benches
+* Multi-seat platforms
+* Any attachable or possessable actor
 
-* **Easy HUD Integration**
-  The system can be **easily added to your game’s HUD widget** without disrupting your existing UI setup.
+### Performance
 
----
-
-### Technical Details
-
-* Compatible with Unreal Engine 5
-* C++ based with Blueprint integration
-* Uses Local Player Subsystem architecture
-* DamageType-driven data flow
-* Pool-based UMG widget management
-
----
-
-### Ideal Use Cases
-
-* FPS / TPS games
-* Action and Shooter projects
-* Multiplayer PvP / PvE games
-* Survival and roguelike genres
+* Minimal per-tick cost (event-driven)
+* No unnecessary network traffic
+* Optimized replication and prediction flow
 
 ---
 
