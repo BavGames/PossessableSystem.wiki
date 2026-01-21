@@ -4,7 +4,7 @@ Welcome to the Possessable System wiki!
 
 ## What Is Possessable System?
 
-**Possessable System** is a high-performance system designed for Unreal Engine and is fully compatible with Blueprints. It delivers AAA-quality control mechanics for both single-player and multiplayer games while maintaining exceptionally high performance.
+**Possessable System** is a high-performance system designed for Unreal Engine and is fully compatible with Blueprints. It delivers AAA-quality control mechanics for both single-player and **multiplayer** games while maintaining exceptionally high performance.
 
 > Control everything with Possessable System, modular, optimized — perfect for any UE project.
 
