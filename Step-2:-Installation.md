@@ -15,7 +15,7 @@ Navigate to **Edit → Plugins** in your project.
 From here, enable the **Damage Indicator Pro** plugin located under **Project → Bav Games.**
 
 
-<img width="806" height="472" alt="image" src="https://github.com/user-attachments/assets/5e66ea27-cbf2-4324-9589-54a2a1a13bb7" />
+<img width="842" height="473" alt="image" src="https://github.com/user-attachments/assets/289eb99b-0cdf-4c74-ad73-adb607c360e2" />
 
 After enabling it, you will need to restart your project.
 
