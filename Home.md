@@ -2,7 +2,7 @@ Welcome to the Possessable System wiki!
 
 <img width="912" height="95" alt="image" src="https://github.com/user-attachments/assets/3150ea0a-3de9-4de1-917d-4841ebf27fba" />
 
-## What Is Interact System?
+## What Is Possessable System?
 
 Interact System is a high-performance, widget-component-free, and fully Blueprint-friendly interaction framework designed for Unreal Engine.
 It brings AAA-quality interaction mechanics to both single-player and multiplayer games while keeping performance extremely high.
