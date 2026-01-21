@@ -12,7 +12,7 @@ Navigate to **Edit → Plugins** in your project.
 
 ***
 
-From here, enable the **Damage Indicator Pro** plugin located under **Project → Bav Games.**
+From here, enable the **Possessable System** plugin located under **Project → Bav Games.**
 
 
 <img width="842" height="473" alt="image" src="https://github.com/user-attachments/assets/289eb99b-0cdf-4c74-ad73-adb607c360e2" />
