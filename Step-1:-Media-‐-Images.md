@@ -5,7 +5,7 @@
 
 ### POSSESSABLE SYSTEM
 
-<img width="1156" height="777" alt="image" src="https://github.com/user-attachments/assets/36cc5001-7dda-4154-abda-a5b7f68572b6" />
+<img width="1156" height="677" alt="image" src="https://github.com/user-attachments/assets/36cc5001-7dda-4154-abda-a5b7f68572b6" />
 
 <img width="1159" height="778" alt="image" src="https://github.com/user-attachments/assets/8a662e41-d975-4998-85e8-3853b6b33fc8" />
 
