@@ -98,6 +98,9 @@ Animasyon blueprint için son aşamaya geldik şimdi bu kurduğumuz fonksiyonlar
 
 AnimGraph Paneline girelim Ekranın boş bir yerine sağ tıklayıp arama yerine `ABP_Anim_Graph_Mount` yazalım ve çıkan ABP_Anim_Graph_Mount fonksiyonunu seçelim
 
+<img width="800" height="455" alt="image" src="https://github.com/user-attachments/assets/a239d00a-1936-4645-a928-8928304a679b" />
+
+
 Şimdi eklediğimiz bu `ABP_Anim_Graph_Mount` fonksiyonunu seçip detaylar penceresinden `SeatLink` için `Expose As Pin` seçeneğini işaretleyelim
 
 <img width="800" height="230" alt="image" src="https://github.com/user-attachments/assets/0bdc4016-2fb8-41ad-b934-96c12a8a41b3" />
