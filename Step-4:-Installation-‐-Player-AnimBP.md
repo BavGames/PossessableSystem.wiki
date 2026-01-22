@@ -18,38 +18,36 @@ Bu bölümde oyuncunun Animasyon Blueprintine **Possessable System**’i ekliyor
 <img width="800" height="200" alt="image" src="https://github.com/user-attachments/assets/7064b8e0-731e-4c7b-8225-fdc0a98aa95f" />
 
 
-> Bu component; karakterin “oturdu mu / hangi mount’ta / hangi seat’te” bilgisini tutar ve çıkış/seat change gibi işlemlerde yardımcı olur.
+> Artık Animasyon blueprintimize seat handleri ekledik
 
-### 3) Karakter tarafında kullanacağın hazır node’lar
+### 3) Seat Handler tarafında kullanacağın hazır node’lar
 
-Artık karakter blueprint’inde şu node’ları kullanabilirsin:
+Artık AnimBP blueprint’inde şu node’ları kullanabilirsin:
 
-* **Is Seated**
+* **Seat Fully Entered**
   Karakter şu an bir mount üzerinde mi?
-* **Request Exit**
-  Oturuyorsa çıkış ister.
+* **Current Use Two HandIK**
+  Karakterimizin Kolları Bindiğimiz aktörün herhangi bir yerine bağlanacakmı?
 
-  * `bSkipExitExtras` = true yaparsan “quick exit” mantığına gider.
-* **Change Seat**
-  Aynı mount içindeki başka bir koltuğa geçmek için kullanılır.
+* **Two HandIK Index**
+  Karakterimizin Kollarının bağlanacağı Koltuğa ait index
 
-  * Input: `TargetSeatId` (ör: `Driver`, `P1`, `P2`)
+### 4) Önerilen basit kullanım
 
-### 4) Önerilen basit kullanım (Input ile)
+İlk başta karakterimizin bir koltuğa oturup oturmadığına dair bilgisini AnimBP içinde saklamamız gerekiyor bunun içinde `Evet Blueprint Update Animation` eventine Seat Handlerden `SeatFullyEntered` booleanını çağırıp kaydedelim aşağıdaki gibi görünmeli
 
-Karakter blueprint’inde (Event Graph):
+<img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/196fe2a4-b6d2-466e-916a-13118607ad4e" />
 
-#### “E” tuşu = Çık
 
-1. `InputAction Interact (E)` gibi bir input event ekle.
-2. `CharacterSeatHandler` referansından **Is Seated** çağır.
-3. True ise → **Request Exit** çağır.
+> Artık Animasyon blueprintimiz Bir aktöre oturup oturmadığımızı bilecek
 
-#### “1 / 2” tuşu = Koltuk değiştir
+### 5) AnimBP Bone Ayarları (İsteğe bağlı)
 
-1. Örn: `1` basılınca → **Change Seat** (TargetSeatId: `"Driver"`)
-2. Örn: `2` basılınca → **Change Seat** (TargetSeatId: `"P1"`)
+Şimdi Karakterimizin kolları bindiğimiz actörün bir yerlerine bağlanacaksa bunun ile ilgili değişkenleri animasyon bluerintine tanımlamamız gerekecek öncelikler `BoneSettings` adında bir fonsiyon oluşturalım ve aşağıdaki görseldeki gibi değişkenlerimizi çağıralım 
 
-> Not: `TargetSeatId` değerleri, mount üzerindeki seat component’lerinin `SeatId` alanıyla aynı olmalı.
+<img width="800" height="392" alt="image" src="https://github.com/user-attachments/assets/dd17b242-1963-400a-87c9-a41eae656a4c" />
 
----
+Kurduğumuz bu fonksiyonu `SeatFullyEntered` değişkeninin set edildiği kısma bağlayalım aşağıdaki görselde olduğu gibi  
+
+<img width="800" height="237" alt="image" src="https://github.com/user-attachments/assets/3097def3-578f-4206-a844-d08775cad64f" />
+
