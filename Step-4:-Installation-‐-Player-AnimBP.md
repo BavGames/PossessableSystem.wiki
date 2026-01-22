@@ -13,7 +13,7 @@ Bu bölümde oyuncunun Animasyon Blueprintine **Possessable System**’i ekliyor
 2. Arama Bölümüne `Blueprint Begin Play` yazın ve çıkan eventi seçin
 3. Karakterimizin referansını get edin ve Get Seat Link (Message) fonkiyonunu çağırın
 4. Get Seat Link (Message) fonkiyonundan Seat Link Çıkışına sağ tıklayıp Promote To Variable Seçeneğine Tıklayın 
-5. Son olarak aşşağıdaki resimdeki gibi görünmeli
+5. Son olarak aşağıdaki resimdeki gibi görünmeli
 
 <img width="800" height="200" alt="image" src="https://github.com/user-attachments/assets/7064b8e0-731e-4c7b-8225-fdc0a98aa95f" />
 
