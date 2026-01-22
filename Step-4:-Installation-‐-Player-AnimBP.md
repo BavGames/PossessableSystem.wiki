@@ -7,12 +7,16 @@ Bu bölümde oyuncunun Animasyon Blueprintine **Possessable System**’i ekliyor
 1. Content Browser’dan **Player Animasyon Blueprint**’ini bul (ör: `ABP_Manny`).
 2. Üzerine çift tıkla ve aç.
 
-### 2) CharacterSeatHandler component’ini ekle
+### 2) Animasyon blueprintin Event Blueprint Begin Play eventinden `Character Seat Handler` Componenti çağırıp bir değişkene kaydedelim
 
-1. Sol tarafta **Components** paneline gel.
-2. **Add** butonuna bas.
-3. Arama yerine: **CharacterSeatHandler** yaz.
-4. Çıkan component’i seçip karaktere ekle.
+1. AnimBP Event Grap Paneline Sağ Tıklayın
+2. Arama Bölümüne `Blueprint Begin Play` yazın ve çıkan eventi seçin
+3. Karakterimizin referansını get edin ve Get Seat Link (Message) fonkiyonunu çağırın
+4. Get Seat Link (Message) fonkiyonundan Seat Link Çıkışına sağ tıklayıp Promote To Variable Seçeneğine Tıklayın 
+5. Son olarak aşşağıdaki resimdeki gibi görünmeli
+
+<img width="800" height="200" alt="image" src="https://github.com/user-attachments/assets/7064b8e0-731e-4c7b-8225-fdc0a98aa95f" />
+
 
 > Bu component; karakterin “oturdu mu / hangi mount’ta / hangi seat’te” bilgisini tutar ve çıkış/seat change gibi işlemlerde yardımcı olur.
 
