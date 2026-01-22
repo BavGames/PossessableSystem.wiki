@@ -63,7 +63,7 @@ Kurduğumuz bu fonksiyonu `SeatFullyEntered` değişkeninin set edildiği kısma
 
 <img width="800" height="294" alt="image" src="https://github.com/user-attachments/assets/381b7637-8802-4087-8b60-6a945b3bbf3f" />
 
-Bu işlem gereksiz kullanımlar için performansı düşürebilir bu yüzden kullanılmadığında kapatmak için Outputa bir Blend Poses by bool bağlayalım ve seat handlerden UseTwoHandIK ile kontrol edelim
+Bu işlem gereksiz kullanımlar için performansı düşürebilir bu yüzden kullanılmadığında kapatmak için Outputa bir Blend Poses by bool bağlayalım ve seat handlerden `UseTwoHandIK` ile kontrol edelim
 
 <img width="800" height="817" alt="image" src="https://github.com/user-attachments/assets/dec147ce-9497-44e1-a0de-d7998cc74f05" />
 
@@ -88,6 +88,6 @@ Bu Sağ El içindi Şimdi Two Bone IK ve Transform (Modify) Bone Fonksiyonların
 
 <img width="800" height="428" alt="image" src="https://github.com/user-attachments/assets/7334058a-8ca9-4840-a175-181e62b4f656" />
 
-Şimdi bu fonksiyonlara Daha önce BoneSettings fonksiyonundan ayarladığımız Transformları verelim aşağıdaki gibi 
+Şimdi bu fonksiyonlara Daha önce `BoneSettings` fonksiyonundan ayarladığımız Transformları verelim aşağıdaki gibi 
 
 <img width="800" height="522" alt="image" src="https://github.com/user-attachments/assets/1fa5ba3e-b6aa-4ade-a6d9-d89bde0f31e7" />
