@@ -91,3 +91,14 @@ Bu Sağ El içindi Şimdi Two Bone IK ve Transform (Modify) Bone Fonksiyonların
 Şimdi bu fonksiyonlara Daha önce `BoneSettings` fonksiyonundan ayarladığımız Transformları verelim aşağıdaki gibi 
 
 <img width="800" height="522" alt="image" src="https://github.com/user-attachments/assets/1fa5ba3e-b6aa-4ade-a6d9-d89bde0f31e7" />
+
+### 7) Animasyon Linked
+
+Animasyon blueprint için son aşamaya geldik şimdi bu kurduğumuz fonksiyonları tek tek işleyelim
+
+AnimGraph Paneline girelim Ekranın boş bir yerine sağ tıklayıp arama yerine `ABP_Anim_Graph_Mount` yazalım ve çıkan ABP_Anim_Graph_Mount fonksiyonunu seçelim
+
+Şimdi eklediğimiz bu `ABP_Anim_Graph_Mount` fonksiyonunu seçip detaylar penceresinden `SeatLink` için `Expose As Pin` seçeneğini işaretleyelim
+
+<img width="800" height="230" alt="image" src="https://github.com/user-attachments/assets/0bdc4016-2fb8-41ad-b934-96c12a8a41b3" />
+
