@@ -78,3 +78,16 @@ Burdaki amaç eğer bir koltuğa binmemişsek veya bindiğimiz koltukta Kolları
 Two Bone IK ve Transform (Modify) Bone fonksiyonlarını çağıralım çağırdığımız bu fonksiyonları blend poses by bool true girişine bağlayalım
 
 <img width="800" height="332" alt="image" src="https://github.com/user-attachments/assets/027565bd-7117-4cd7-adb2-0d5d973f169f" />
+
+Şimdi Two Bone IK ve Transform (Modify) Bone Ayarlarını Details penceresinden aşağıdaki gibi ayarlayalım
+
+
+<img width="800" height="726" alt="Frame 75" src="https://github.com/user-attachments/assets/1ae682e5-c327-4e63-abde-f9a1524d5090" />
+
+Bu Sağ El içindi Şimdi Two Bone IK ve Transform (Modify) Bone Fonksiyonlarını çoğaltıp Sol el içinde Aynı şeyleri yapın ve Son Hali böyle görünecek
+
+<img width="800" height="428" alt="image" src="https://github.com/user-attachments/assets/7334058a-8ca9-4840-a175-181e62b4f656" />
+
+Şimdi bu fonksiyonlara Daha önce BoneSettings fonksiyonundan ayarladığımız Transformları verelim aşağıdaki gibi 
+
+<img width="800" height="522" alt="image" src="https://github.com/user-attachments/assets/1fa5ba3e-b6aa-4ade-a6d9-d89bde0f31e7" />
