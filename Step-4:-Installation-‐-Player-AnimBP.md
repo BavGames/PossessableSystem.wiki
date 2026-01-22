@@ -51,3 +51,21 @@ Kurduğumuz bu fonksiyonu `SeatFullyEntered` değişkeninin set edildiği kısma
 
 <img width="800" height="237" alt="image" src="https://github.com/user-attachments/assets/3097def3-578f-4206-a844-d08775cad64f" />
 
+Şimdi Karakterimizin kollarını ayarlamak için bir Animasyon Layer ekleyelim ismi önemli olmasada biz `IK_Possesable_Layer` ismini verdik
+
+Şimdi IK_Possesable_Layer fonksiyonuna girelim ve detaylar panelinden Yeni bir input ekleyelim
+
+<img width="800" height="308" alt="image" src="https://github.com/user-attachments/assets/b3b73589-52c3-400d-9652-2faf36c2c2e7" />
+
+Şimdi eklediğimiz inputu daha sonra çağırmak için cacheye ekleyelim
+
+<img width="800" height="294" alt="image" src="https://github.com/user-attachments/assets/381b7637-8802-4087-8b60-6a945b3bbf3f" />
+
+Bu işlem gereksiz kullanımlar için performansı düşürebilir bu yüzden kullanılmadığında kapatmak için Outputa bir Blend Poses by bool bağlayalım ve seat handlerden UseTwoHandIK ile kontrol edelim
+
+<img width="800" height="817" alt="image" src="https://github.com/user-attachments/assets/dec147ce-9497-44e1-a0de-d7998cc74f05" />
+
+Şimdi blend posses by boolun false girişine daha önce eklediğimiz BoneConnector Nodunu çağıralım
+
+<img width="800" height="407" alt="image" src="https://github.com/user-attachments/assets/332d18f7-3315-49fd-b3b4-f51f943ebdd9" />
+
