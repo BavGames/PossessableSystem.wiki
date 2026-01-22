@@ -53,7 +53,7 @@ Welcome to the Possessable System wiki!
 * `PossessableComponent`
 * `PossessableSeatComponent`
 * `CharacterSeatHandler`
-* `PossessableControlComponent`
+* `PossessableController`
 * `PossessablePoint`
 
 ### Intended Use Cases
