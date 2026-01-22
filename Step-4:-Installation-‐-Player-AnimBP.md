@@ -9,7 +9,7 @@ Bu bölümde oyuncunun Animasyon Blueprintine **Possessable System**’i ekliyor
 
 ### 2) Animasyon blueprintin Event Blueprint Begin Play eventinden `Character Seat Handler` Componenti çağırıp bir değişkene kaydedelim
 
-1. AnimBP Event Grap Paneline Sağ Tıklayın
+1. AnimBP Event Graph Paneline Sağ Tıklayın
 2. Arama Bölümüne `Blueprint Begin Play` yazın ve çıkan eventi seçin
 3. Karakterimizin referansını get edin ve Get Seat Link (Message) fonkiyonunu çağırın
 4. Get Seat Link (Message) fonkiyonundan Seat Link Çıkışına sağ tıklayıp Promote To Variable Seçeneğine Tıklayın 
