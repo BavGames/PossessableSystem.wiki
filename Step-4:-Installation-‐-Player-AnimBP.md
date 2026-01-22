@@ -69,3 +69,4 @@ Bu işlem gereksiz kullanımlar için performansı düşürebilir bu yüzden kul
 
 <img width="800" height="407" alt="image" src="https://github.com/user-attachments/assets/332d18f7-3315-49fd-b3b4-f51f943ebdd9" />
 
+Burdaki amaç eğer bir koltuğa binmemişsek veya bindiğimiz koltukta Kolları bir yere bağladığımız sistem o koltuk için çalışmayacaksa boşuna işlem yapmasın diye boş veri yolluyoruz bu işlem yükünü hafifletecektir
