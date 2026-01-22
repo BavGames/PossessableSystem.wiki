@@ -21,7 +21,7 @@ Welcome to the Possessable System wiki!
 
 ## Technical Details
 
-* **Engine Compatibility:** Unreal Engine 5.0 – 5.4+
+* **Engine Compatibility:** Unreal Engine 5.0+
 * **Platform Support:** Windows (tested), other platforms should work but are untested
 * **Network Support:** Fully supported (Server-authoritative, Multiplayer & Single Player)
 * **Programming Language:** C++ (with full Blueprint integration)
