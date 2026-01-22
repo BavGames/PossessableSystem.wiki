@@ -72,3 +72,9 @@ Bu işlem gereksiz kullanımlar için performansı düşürebilir bu yüzden kul
 <img width="800" height="407" alt="image" src="https://github.com/user-attachments/assets/332d18f7-3315-49fd-b3b4-f51f943ebdd9" />
 
 Burdaki amaç eğer bir koltuğa binmemişsek veya bindiğimiz koltukta Kolları bir yere bağladığımız sistem o koltuk için çalışmayacaksa boşuna işlem yapmasın diye boş veri yolluyoruz bu işlem yükünü hafifletecektir
+
+Şimdi Blend poses by boolun true girişini ayarlayalım 
+
+Two Bone IK ve Transform (Modify) Bone fonksiyonlarını çağıralım çağırdığımız bu fonksiyonları blend poses by bool true girişine bağlayalım
+
+<img width="800" height="332" alt="image" src="https://github.com/user-attachments/assets/027565bd-7117-4cd7-adb2-0d5d973f169f" />
