@@ -51,7 +51,7 @@ Kurduğumuz bu fonksiyonu `SeatFullyEntered` değişkeninin set edildiği kısma
 
 <img width="800" height="237" alt="image" src="https://github.com/user-attachments/assets/3097def3-578f-4206-a844-d08775cad64f" />
 
-6) Animasyon Layer
+### 6) Animasyon Layer
 
 Şimdi Karakterimizin kollarını ayarlamak için bir Animasyon Layer ekleyelim ismi önemli olmasada biz `IK_Possesable_Layer` ismini verdik
 
