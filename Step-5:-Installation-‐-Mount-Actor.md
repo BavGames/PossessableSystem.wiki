@@ -78,6 +78,8 @@ Her seat component’in altına bir **PossessablePoint** eklemek önerilir.
 
 > Kod tarafı: Seat component `BeginPlay`’de child component’ler içinden ilk `PossessablePoint`’i bulup `SeatPoint` olarak cache’ler. Child olarak eklersen otomatik tanır.
 
+<img width="800" height="328" alt="image" src="https://github.com/user-attachments/assets/0a1e405a-8a92-4f6d-b885-0202a7e403c1" />
+
 ---
 
 # 5) Seat temel ayarları (her koltukta yapılacak)
