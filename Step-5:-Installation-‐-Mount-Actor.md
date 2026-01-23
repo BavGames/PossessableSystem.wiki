@@ -58,6 +58,8 @@ Her koltuk için 1 adet **PossessableSeatComponent** ekle.
    * `Seat_P1`
    * `Seat_P2`
 
+<img width="800" height="278" alt="image" src="https://github.com/user-attachments/assets/3cf769da-d7a8-4fa0-800c-5512641d28e9" />
+
 ---
 
 # 4) Seat Point (Oturma noktası) ekle ve konumlandır
