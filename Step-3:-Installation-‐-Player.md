@@ -31,7 +31,7 @@ Bu bölümde oyuncu karakterine **Possessable System**’i ekliyoruz. Sadece ger
 
 Karaktere eklediğimiz BPI_SeatLink Interfaces sayesinde karakterimizin fonksiyonlar bölümünün altında Interfaces Kategorisine Yeni bir fonksiyon eklenecek **Get Seat Link** bu fonksiyonu açıp CharacterSeatHandler componenti bağlayınız
 
-<img width="800" height="268" alt="image" src="https://github.com/user-attachments/assets/8bb12f51-1593-4a55-9bca-198ece93098b" />
+<img width="805" height="268" alt="image" src="https://github.com/user-attachments/assets/9ac0252a-259a-498d-8325-7466c03256fc" />
 
 
 ## 5) Karakter tarafında kullanacağın hazır node’lar
