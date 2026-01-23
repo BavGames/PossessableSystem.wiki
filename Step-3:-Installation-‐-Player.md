@@ -16,7 +16,18 @@ Bu bölümde oyuncu karakterine **Possessable System**’i ekliyoruz. Sadece ger
 
 > Bu component; karakterin “oturdu mu / hangi mount’ta / hangi seat’te” bilgisini tutar ve çıkış/seat change gibi işlemlerde yardımcı olur.
 
-## 3) Karakter tarafında kullanacağın hazır node’lar
+## 3) Karaktere BPI_SeatLink Interfaces ekle
+
+1. Karakterin Class Settings Bölümüne gir
+2. Implemented Interfaces Interfaces bölümünden **Add** butonuna bas.
+3. Arama yerine: **BPI_SeatLink** yaz.
+4. Çıkan Interfaces’i seçip karaktere ekle.
+
+<img width="800" height="277" alt="image" src="https://github.com/user-attachments/assets/6ed72131-d6d0-4733-ac5e-673056edb369" />
+
+> Bu Interfaces; karakterin içindeki CharacterSeatHandler componenti çağırma işlemlerinde yardımcı olur.
+
+## 4) Karakter tarafında kullanacağın hazır node’lar
 
 Artık karakter blueprint’inde şu node’ları kullanabilirsin:
 
@@ -31,7 +42,7 @@ Artık karakter blueprint’inde şu node’ları kullanabilirsin:
 
   * Input: `TargetSeatId` (ör: `Driver`, `P1`, `P2`)
 
-## 4) Önerilen basit kullanım (Input ile)
+## 5) Önerilen basit kullanım (Input ile)
 
 Karakter blueprint’inde (Event Graph):
 
