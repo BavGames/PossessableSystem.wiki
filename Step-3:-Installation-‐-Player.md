@@ -2,7 +2,7 @@
 
 Bu bölümde oyuncu karakterine **Possessable System**’i ekliyoruz. Sadece gerekli component’leri ekleyip, blueprint tarafında çağırabileceğimiz node’ları hazır hale getireceğiz.
 
-### 1) Karakter Blueprint’ini aç
+## 1) Karakter Blueprint’ini aç
 
 1. Content Browser’dan **Player Character Blueprint**’ini bul (ör: `BP_PlayerCharacter`).
 2. Üzerine çift tıkla ve aç.
