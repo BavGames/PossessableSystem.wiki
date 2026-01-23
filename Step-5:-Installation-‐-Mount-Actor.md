@@ -271,6 +271,8 @@ ExitMontage timeline’ında:
 * `DetachSeatMoveTo` → capsule seat space’te exit offset konumuna MoveComponentTo
 * `SeatDetach` → MoveTo stop + Exit_Server
 
+<img width="600" height="356" alt="Group 78" src="https://github.com/user-attachments/assets/4085ca80-5b80-4a72-822e-e5d6d3d65123" />
+
 ---
 
 # 9) Notify kaçarsa ne olur? (Fail-safe)
