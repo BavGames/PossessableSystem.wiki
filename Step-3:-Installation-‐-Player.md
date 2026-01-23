@@ -27,7 +27,14 @@ Bu bölümde oyuncu karakterine **Possessable System**’i ekliyoruz. Sadece ger
 
 > Bu Interfaces; karakterin içindeki CharacterSeatHandler componenti çağırma işlemlerinde yardımcı olur.
 
-## 4) Karakter tarafında kullanacağın hazır node’lar
+## 4) Karaktere eklediğimiz Interfaces ayarlama
+
+Karaktere eklediğimiz BPI_SeatLink Interfaces sayesinde karakterimizin fonksiyonlar bölümünün altında Interfaces Kategorisine Yeni bir fonksiyon eklenecek **Get Seat Link** bu fonksiyonu açıp CharacterSeatHandler componenti bağlayınız
+
+<img width="800" height="268" alt="image" src="https://github.com/user-attachments/assets/8bb12f51-1593-4a55-9bca-198ece93098b" />
+
+
+## 5) Karakter tarafında kullanacağın hazır node’lar
 
 Artık karakter blueprint’inde şu node’ları kullanabilirsin:
 
@@ -42,7 +49,7 @@ Artık karakter blueprint’inde şu node’ları kullanabilirsin:
 
   * Input: `TargetSeatId` (ör: `Driver`, `P1`, `P2`)
 
-## 5) Önerilen basit kullanım (Input ile)
+## 6) Önerilen basit kullanım (Input ile)
 
 Karakter blueprint’inde (Event Graph):
 
