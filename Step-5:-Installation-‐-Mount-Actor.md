@@ -67,6 +67,8 @@ Her koltuk için 1 adet **PossessableSeatComponent** ekle.
 > **NOT:** Seat Point eklemek **zorunlu değil**.
 > Seat Point kullanmazsanız, karakter **seat component’in kendisine** attach olur ve **seat component’in konumu + yönü (rotation)** baz alınır.
 > Eğer seat component’in yönü animasyonla uyuşmuyorsa (karakter yanlış yöne bakıyorsa), **Seat Point ekleyip istediğiniz yönü/rotasyonu** ayrı bir arrow üzerinden belirleyebilirsiniz.
+> Eğer enter ve exit animasyonları kullanmayacaksanız PossessablePoint kullanmayınız.
+> PossessablePoint özellikle root motion animasyonlar için geliştirildi move kapalı iken kullanmanız daha sağlıklı olacaktır
 
 Her seat component’in altına bir **PossessablePoint** eklemek önerilir.
 
