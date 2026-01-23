@@ -171,6 +171,9 @@ Seat Details → **Seat|Animation**:
 
 * Quick istenirse ama `EnterMontage_Quick` **boşsa** → sistem animasyon oynamadan **direkt attach** eder.
 * Exit’te de benzer: quick montage boşsa → direkt exit.
+* Skip Entry Extras = True Active Quick
+
+<img width="600" height="215" alt="image" src="https://github.com/user-attachments/assets/f96ce3a4-1ccb-41a2-b695-9e8a6fa992e8" />
 
 ## 7.2) Notify ile attach/detach kontrolü
 
