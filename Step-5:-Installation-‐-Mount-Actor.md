@@ -4,15 +4,15 @@ Bu bölümde **binilebilir / oturulabilir objeyi** (araç, at, sandalye, turret 
 
 ---
 
-### 1) Mount olacak Actor Blueprint’ini aç
+## 1) Mount olacak Actor Blueprint’ini aç
 
 1. Content Browser’dan mount olarak kullanacağın blueprint’i aç
    (örnek: `BP_Car`, `BP_Horse`, `BP_Chair`).
 2. Blueprint **Actor** ya da **Pawn** olabilir.
 
----
 
-### 2) PossessableComponent ekle
+
+## 2) PossessableComponent ekle
 
 1. Sol tarafta **Components** paneline gel.
 2. **Add** butonuna bas.
@@ -21,9 +21,9 @@ Bu bölümde **binilebilir / oturulabilir objeyi** (araç, at, sandalye, turret 
 
 > Bu component tüm enter / exit / seat change / replication mantığını yönetir.
 
----
 
-### 3) PossessableComponent ayarları (çok basit)
+
+## 3) PossessableComponent ayarları (çok basit)
 
 Details panelinden:
 
@@ -40,9 +40,9 @@ Details panelinden:
 * **Skip Enter Montage While Moving** → ✔ Önerilir
   Mount hızlı hareket ediyorsa animasyonu atlar.
 
----
 
-### 4) Seat (Koltuk) component ekle
+
+## 4) Seat (Koltuk) component ekle
 
 Her koltuk için **ayrı ayrı** bir component eklenir.
 
@@ -54,9 +54,9 @@ Her koltuk için **ayrı ayrı** bir component eklenir.
    * `Seat_P1`
    * `Seat_P2`
 
----
 
-### 5) Seat temel ayarları
+
+## 5) Seat temel ayarları
 
 Her **PossessableSeatComponent** için:
 
@@ -82,9 +82,9 @@ Her **PossessableSeatComponent** için:
 
   * Otururken silah kullanılacaksa ✔
 
----
 
-### 6) Seat Point (Oturma noktası) ekle
+
+## 6) Seat Point (Oturma noktası) ekle
 
 Karakterin tam olarak nereye oturacağını belirler.
 
@@ -95,9 +95,9 @@ Karakterin tam olarak nereye oturacağını belirler.
 
 > Eğer eklemezsen, seat component’in kendisi kullanılır.
 
----
 
-### 7) Exit (İniş) ayarları – basit kullanım
+
+## 7) Exit (İniş) ayarları – basit kullanım
 
 Seat component içinde:
 
@@ -114,9 +114,9 @@ Seat component içinde:
 > En basit kurulum için:
 > **Exit Direction = Right**, **150** yeterlidir.
 
----
 
-### 8) Animasyon kullanmıyorsan (en basit hali)
+
+## 8) Animasyon kullanmıyorsan (en basit hali)
 
 Animasyon istemiyorsan:
 
@@ -128,9 +128,9 @@ Bu durumda:
 * Karakter **direkt attach** olur
 * Notify, MoveTo vs. gerekmez
 
----
 
-### 9) Animasyon kullanacaksan (özet)
+
+## 9) Animasyon kullanacaksan (özet)
 
 * `EnterMontage` / `ExitMontage` atanır
 * Notify isimleri:
@@ -141,9 +141,9 @@ Bu durumda:
 
 > Detaylı animasyon anlatımı ayrı bölümde yapılabilir.
 
----
 
-### 10) Test kontrol listesi
+
+## 10) Test kontrol listesi
 
 * Mount actor’de **PossessableComponent** var mı?
 * En az 1 tane **PossessableSeatComponent** var mı?
