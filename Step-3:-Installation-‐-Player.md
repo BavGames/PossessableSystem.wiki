@@ -7,7 +7,7 @@ Bu bölümde oyuncu karakterine **Possessable System**’i ekliyoruz. Sadece ger
 1. Content Browser’dan **Player Character Blueprint**’ini bul (ör: `BP_PlayerCharacter`).
 2. Üzerine çift tıkla ve aç.
 
-### 2) CharacterSeatHandler component’ini ekle
+## 2) CharacterSeatHandler component’ini ekle
 
 1. Sol tarafta **Components** paneline gel.
 2. **Add** butonuna bas.
@@ -16,7 +16,7 @@ Bu bölümde oyuncu karakterine **Possessable System**’i ekliyoruz. Sadece ger
 
 > Bu component; karakterin “oturdu mu / hangi mount’ta / hangi seat’te” bilgisini tutar ve çıkış/seat change gibi işlemlerde yardımcı olur.
 
-### 3) Karakter tarafında kullanacağın hazır node’lar
+## 3) Karakter tarafında kullanacağın hazır node’lar
 
 Artık karakter blueprint’inde şu node’ları kullanabilirsin:
 
@@ -31,7 +31,7 @@ Artık karakter blueprint’inde şu node’ları kullanabilirsin:
 
   * Input: `TargetSeatId` (ör: `Driver`, `P1`, `P2`)
 
-### 4) Önerilen basit kullanım (Input ile)
+## 4) Önerilen basit kullanım (Input ile)
 
 Karakter blueprint’inde (Event Graph):
 
