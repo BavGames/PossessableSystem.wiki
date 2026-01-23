@@ -11,7 +11,7 @@ Bu bölümde mount (araç/at/sandalye vb.) blueprint’ini **tam kuruyoruz**: se
 2. Blueprint türü:
 
    * **Sandalye / turret** gibi şeyler için: **Actor** yeterli.
-   * **Araç / at** gibi sürülecek şeyler için: **Pawn,Character ve Wheeled Vehicle Pawn** önerilir (PawnPossess mode).
+   * **Araç / at** gibi sürülecek şeyler için: **_Pawn_, _Character_ ve _Wheeled Vehicle Pawn_** önerilir (PawnPossess mode).
 
 ---
 
