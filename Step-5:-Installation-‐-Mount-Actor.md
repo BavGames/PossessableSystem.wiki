@@ -64,15 +64,19 @@ Her koltuk için 1 adet **PossessableSeatComponent** ekle.
 
 # 4) Seat Point (Oturma noktası) ekle ve konumlandır
 
-Her seat component’in altına bir **PossessablePoint** ekleyin (önerilir).
+> **NOT:** Seat Point eklemek **zorunlu değil**.
+> Seat Point kullanmazsanız, karakter **seat component’in kendisine** attach olur ve **seat component’in konumu + yönü (rotation)** baz alınır.
+> Eğer seat component’in yönü animasyonla uyuşmuyorsa (karakter yanlış yöne bakıyorsa), **Seat Point ekleyip istediğiniz yönü/rotasyonu** ayrı bir arrow üzerinden belirleyebilirsiniz.
+
+Her seat component’in altına bir **PossessablePoint** eklemek önerilir.
 
 1. `Seat_Driver` seçili iken → **Add** → **PossessablePoint**
 2. Bu arrow’u:
 
    * Karakterin oturacağı “tam noktaya” taşı
-   * Karakterin bakacağı yöne çevir (arrow yönü)
+   * Karakterin bakmasını istediğin yöne çevir (arrow yönü)
 
-> Kod: Seat component BeginPlay’de child’lar içinde ilk `PossessablePoint` bulunup `SeatPoint` olarak cache’leniyor. Yani child olarak eklersen otomatik buluyor.
+> Kod tarafı: Seat component `BeginPlay`’de child component’ler içinden ilk `PossessablePoint`’i bulup `SeatPoint` olarak cache’ler. Child olarak eklersen otomatik tanır.
 
 ---
 
