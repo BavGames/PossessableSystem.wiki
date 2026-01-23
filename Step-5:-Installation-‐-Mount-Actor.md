@@ -103,14 +103,24 @@ Driver olacak seat’te:
 
 * **bIsDriverSeat**: ✔
 
+<img width="268" height="30" alt="image" src="https://github.com/user-attachments/assets/0013b2b7-6534-438e-b935-61832013b0cf" />
+
 ### 5.3) Silah izni (opsiyonel)
 
 * **bCanUseWeapons**: gerekliyse ✔
 
+<img width="268" height="29" alt="image" src="https://github.com/user-attachments/assets/254c669c-e9e3-4e37-8c14-24beb9348f86" />
+
+
 ### 5.4) Character görünürlük ve scale (opsiyonel)
 
 * **bHideCharacterOnSeat**: oturunca karakter gizlensin mi?
+
+<img width="268" height="57" alt="image" src="https://github.com/user-attachments/assets/70e43f74-e130-442f-9d8d-6700a0a78f27" />
+
 * **bOverrideCharacterScale** + **CharacterScaleOverride**: oturunca scale değişsin mi?
+
+<img width="268" height="54" alt="image" src="https://github.com/user-attachments/assets/d632d421-9ec9-466d-a229-98db175ca071" />
 
 > Sistem scale’ı cache’liyor, exit’te geri restore ediyor.
 
