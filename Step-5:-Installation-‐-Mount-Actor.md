@@ -139,11 +139,16 @@ Seat Details → **Seat|Exit**:
 * **Point Component**
   Eğer seat altında “iniş point” gibi ayrı bir point kullanıyorsan onu baz alır (kod, `GetPointComponent`/`ComputeExitLocation` üzerinden).
 
+<img width="268" height="169" alt="image" src="https://github.com/user-attachments/assets/149aef24-89ad-4fe0-9c29-a3165ed80751" />
+
 ### 6.2) ExitOffsetDistance
 
 * Right/Left/Front/Back seçtiysen mesafe: örn `150`
 
 > Öneri: Araç gibi şeylerde genelde `Right` + `150–250` iyi olur.
+> Yada exit animasyonunuz varsa animasyona uygun bir point mesafesi ekleyebilirsiniz
+
+<img width="268" height="84" alt="image" src="https://github.com/user-attachments/assets/123daf14-f5e4-48fe-bb35-2bec2641b211" />
 
 ---
 
