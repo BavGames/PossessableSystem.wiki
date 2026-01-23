@@ -13,13 +13,15 @@ Bu bölümde mount (araç/at/sandalye vb.) blueprint’ini **tam kuruyoruz**: se
    * **Sandalye / turret** gibi şeyler için: **Actor** yeterli.
    * **Araç / at** gibi sürülecek şeyler için: **_Pawn_, _Character_ ve _Wheeled Vehicle Pawn_** önerilir (PawnPossess mode).
 
----
+
 
 # 2) PossessableComponent ekle
 
 1. **Components** paneli → **Add**
-2. Ara: **PossessableComponent**
+2. Ara: **Possessable Component**
 3. Ekleyin.
+
+<img width="800" height="413" alt="image" src="https://github.com/user-attachments/assets/f2117da4-a06e-43c4-821e-e341f82ac1e5" />
 
 ### 2.1) PossessableComponent temel ayarları (Details)
 
