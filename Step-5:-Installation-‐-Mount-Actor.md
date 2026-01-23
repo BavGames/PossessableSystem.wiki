@@ -41,6 +41,9 @@ Bu bölümde mount (araç/at/sandalye vb.) blueprint’ini **tam kuruyoruz**: se
 
 > Not: Mount hızlı gidiyorsa enter/exit montage’ları skip edilebilir. Bu durumda sistem “direkt attach/exit” yapar.
 
+<img width="800" height="345" alt="image" src="https://github.com/user-attachments/assets/341ac3e6-5dc5-400a-9e67-d3fbbfcf5f26" />
+
+
 ---
 
 # 3) Seat (Koltuk) component’lerini ekle
