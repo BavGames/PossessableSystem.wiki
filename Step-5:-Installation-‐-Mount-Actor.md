@@ -90,6 +90,8 @@ Her `PossessableSeatComponent` için Details panel:
 
 ### 5.1) SeatId (çok önemli)
 
+<img width="268" height="27" alt="image" src="https://github.com/user-attachments/assets/0f458cb4-bba9-4ed6-9eb7-7c6e3d0e5fca" />
+
 * `SeatId` ver:
 
   * Driver: `Driver`
