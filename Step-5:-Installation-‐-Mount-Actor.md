@@ -243,6 +243,8 @@ EnterMontage timeline’ında:
 * `SeatAttach` → MoveTo stop edilir, karakter snaplenir, state Locked olur, driver ise possess olur
 * `AnimInstanceLoop` → “fully entered” flag
 
+<img width="600" height="421" alt="Group 77" src="https://github.com/user-attachments/assets/75bb23a3-bbb9-4956-8712-c079163b1354" />
+
 ## 8.2) Exit sırasında MoveTo (Detach)
 
 Seat Details → **Seat|MoveTo|Exit**
