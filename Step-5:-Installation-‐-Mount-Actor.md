@@ -209,6 +209,10 @@ Seat Details’te şu isimler var ve montajda aynı isimlerle notify ekleyeceksi
 
 Bu özellik: karakteri seat’e “snap” yerine animasyon sırasında capsule’ı MoveComponentTo ile yumuşak şekilde taşır.
 
+> Eğer animasyonunuz root motion desteklemiyorsa kullanabilirsiniz ama animasyonunuz root motion kullanıyorsa MoveComponentToları kapatmanızı öneririz
+
+<img width="600" height="406" alt="image" src="https://github.com/user-attachments/assets/20e6ad0f-1bb9-4ae0-ba83-1dc1c78c85fa" />
+
 ## 8.1) Enter sırasında MoveTo (Attach)
 
 Seat Details → **Seat|MoveTo|Enter**
