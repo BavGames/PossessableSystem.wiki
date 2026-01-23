@@ -167,7 +167,7 @@ Seat Details → **Seat|Animation**:
 * **ExitMontage**: normal çıkış
 * **ExitMontage_Quick**: hızlı çıkış (opsiyonel)
 
-<img width="600" height="705" alt="image" src="https://github.com/user-attachments/assets/93975a28-ad2b-41fe-a08a-5b17fc37e3c1" />
+<img width="600" height="261" alt="image" src="https://github.com/user-attachments/assets/1c27746a-5657-4136-9d65-a910f9b7c2f0" />
 
 ### Quick kuralı (önemli)
 
