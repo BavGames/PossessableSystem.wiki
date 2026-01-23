@@ -326,23 +326,6 @@ Bu sistemle:
 
 ---
 
-# 12) Hızlı kontrol listesi (tam)
+# 12) Not
 
-Mount actor blueprint’inde:
-
-✅ **PossessableComponent** eklendi
-✅ Seat sayısı kadar **PossessableSeatComponent** eklendi
-✅ Her seat’e **SeatId** verildi (Driver, P1, P2…)
-✅ Driver seat’te **bIsDriverSeat** açık
-✅ Her seat’in altına **PossessablePoint** eklendi ve doğru konum/rotasyonda
-✅ Animasyon kullanılıyorsa:
-
-* EnterMontage / ExitMontage atandı
-* Notify isimleri montajda birebir aynı:
-
-  * `SeatAttach`
-  * `SeatDetach`
-  * `AnimInstanceLoop`
-  * (MoveTo varsa) `AttachSeatMoveTo` / `DetachSeatMoveTo`
-
----
+> Ayrıca bütün bu işlemler örnek projede mevcut isterseniz örnek projeyi indirip kodları kopyalarsınız isterseniz bakıp nasıl yapıldığını görebilirsiniz
