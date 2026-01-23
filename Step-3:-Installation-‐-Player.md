@@ -14,6 +14,8 @@ Bu bölümde oyuncu karakterine **Possessable System**’i ekliyoruz. Sadece ger
 3. Arama yerine: **CharacterSeatHandler** yaz.
 4. Çıkan component’i seçip karaktere ekle.
 
+<img width="800" height="274" alt="image" src="https://github.com/user-attachments/assets/58e36a69-4430-42e2-94f4-19f14d53f996" />
+
 > Bu component; karakterin “oturdu mu / hangi mount’ta / hangi seat’te” bilgisini tutar ve çıkış/seat change gibi işlemlerde yardımcı olur.
 
 ## 3) Karaktere BPI_SeatLink Interfaces ekle
