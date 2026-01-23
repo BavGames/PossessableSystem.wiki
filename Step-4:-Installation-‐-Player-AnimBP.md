@@ -120,4 +120,4 @@ Bütün kodların son ve örnek hali
 <img width="800" height="260" alt="image" src="https://github.com/user-attachments/assets/01055072-3143-44a6-97bb-c6a6ab313ee5" />
 
 
-> Ayrıca bütün bu işlemler örnek projede mevcut istersenizörnek projeyi indirip kodları kopyalarsınız isterseniz bakıp nasıl yapıldığını görebilirsiniz
+> Ayrıca bütün bu işlemler örnek projede mevcut isterseniz örnek projeyi indirip kodları kopyalarsınız isterseniz bakıp nasıl yapıldığını görebilirsiniz
