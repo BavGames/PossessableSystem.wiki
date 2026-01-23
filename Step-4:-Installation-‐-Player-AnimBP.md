@@ -2,12 +2,12 @@
 
 Bu bölümde oyuncunun Animasyon Blueprintine **Possessable System**’i ekliyoruz. Sadece gerekli component’leri ekleyip, blueprint tarafında çağırabileceğimiz node’ları hazır hale getireceğiz.
 
-### 1) Karakterin Animasyon Blueprint’ini aç
+## 1) Karakterin Animasyon Blueprint’ini aç
 
 1. Content Browser’dan **Player Animasyon Blueprint**’ini bul (ör: `ABP_Manny`).
 2. Üzerine çift tıkla ve aç.
 
-### 2) Animasyon blueprintin Event Blueprint Begin Play eventinden `Character Seat Handler` Componenti çağırıp bir değişkene kaydedelim
+## 2) Animasyon blueprintin Event Blueprint Begin Play eventinden `Character Seat Handler` Componenti çağırıp bir değişkene kaydedelim
 
 1. AnimBP Event Graph Paneline Sağ Tıklayın
 2. Arama Bölümüne `Blueprint Begin Play` yazın ve çıkan eventi seçin
@@ -20,7 +20,7 @@ Bu bölümde oyuncunun Animasyon Blueprintine **Possessable System**’i ekliyor
 
 > Artık Animasyon blueprintimize seat handleri ekledik
 
-### 3) Seat Handler tarafında kullanacağın hazır node’lar
+## 3) Seat Handler tarafında kullanacağın hazır node’lar
 
 Artık AnimBP blueprint’inde şu node’ları kullanabilirsin:
 
@@ -32,7 +32,7 @@ Artık AnimBP blueprint’inde şu node’ları kullanabilirsin:
 * **Two HandIK Index**
   Karakterimizin Kollarının bağlanacağı Koltuğa ait index
 
-### 4) Önerilen basit kullanım
+## 4) Önerilen basit kullanım
 
 İlk başta karakterimizin bir koltuğa oturup oturmadığına dair bilgisini AnimBP içinde saklamamız gerekiyor bunun içinde `Evet Blueprint Update Animation` eventine Seat Handlerden `SeatFullyEntered` booleanını çağırıp kaydedelim aşağıdaki gibi görünmeli
 
@@ -41,7 +41,7 @@ Artık AnimBP blueprint’inde şu node’ları kullanabilirsin:
 
 > Artık Animasyon blueprintimiz Bir aktöre oturup oturmadığımızı bilecek
 
-### 5) AnimBP Bone Ayarları (İsteğe bağlı)
+## 5) AnimBP Bone Ayarları (İsteğe bağlı)
 
 Şimdi Karakterimizin kolları bindiğimiz actörün bir yerlerine bağlanacaksa bunun ile ilgili değişkenleri animasyon bluerintine tanımlamamız gerekecek öncelikler `BoneSettings` adında bir fonsiyon oluşturalım ve aşağıdaki görseldeki gibi değişkenlerimizi çağıralım 
 
@@ -51,7 +51,7 @@ Kurduğumuz bu fonksiyonu `SeatFullyEntered` değişkeninin set edildiği kısma
 
 <img width="800" height="237" alt="image" src="https://github.com/user-attachments/assets/3097def3-578f-4206-a844-d08775cad64f" />
 
-### 6) Animasyon Layer
+## 6) Animasyon Layer
 
 Şimdi Karakterimizin kollarını ayarlamak için bir Animasyon Layer ekleyelim ismi önemli olmasada biz `IK_Possesable_Layer` ismini verdik
 
@@ -92,7 +92,7 @@ Bu Sağ El içindi Şimdi Two Bone IK ve Transform (Modify) Bone Fonksiyonların
 
 <img width="800" height="522" alt="image" src="https://github.com/user-attachments/assets/1fa5ba3e-b6aa-4ade-a6d9-d89bde0f31e7" />
 
-### 7) Animasyon Linked
+## 7) Animasyon Linked
 
 Animasyon blueprint için son aşamaya geldik şimdi bu kurduğumuz fonksiyonları tek tek işleyelim
 
