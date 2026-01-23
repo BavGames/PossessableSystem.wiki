@@ -1,152 +1,295 @@
 ## Installation – Mount Actor
 
-Bu bölümde **binilebilir / oturulabilir objeyi** (araç, at, sandalye, turret vb.) kuruyoruz. Amaç: actor’ü “possessable” hale getirmek ve koltuklarını tanımlamak.
+Bu bölümde mount (araç/at/sandalye vb.) blueprint’ini **tam kuruyoruz**: seat’ler, seat point’ler, enter/exit animasyonları, notify isimleri, MoveComponentTo akışı ve PawnPossess (driver possess) ayarları.
 
 ---
 
-## 1) Mount olacak Actor Blueprint’ini aç
+# 1) Mount Blueprint’ini hazırla
 
-1. Content Browser’dan mount olarak kullanacağın blueprint’i aç
-   (örnek: `BP_Car`, `BP_Horse`, `BP_Chair`).
-2. Blueprint **Actor** ya da **Pawn** olabilir.
+1. Content Browser’dan mount blueprint’ini aç
+   Ör: `BP_Car`, `BP_Horse`, `BP_Chair`
+2. Blueprint türü:
 
+   * **Sandalye / turret** gibi şeyler için: **Actor** yeterli.
+   * **Araç / at** gibi sürülecek şeyler için: **Pawn,Character ve Wheeled Vehicle Pawn** önerilir (PawnPossess mode).
 
+---
 
-## 2) PossessableComponent ekle
+# 2) PossessableComponent ekle
 
-1. Sol tarafta **Components** paneline gel.
-2. **Add** butonuna bas.
-3. Arama yerine **PossessableComponent** yaz.
-4. Component’i actor’e ekle.
+1. **Components** paneli → **Add**
+2. Ara: **PossessableComponent**
+3. Ekleyin.
 
-> Bu component tüm enter / exit / seat change / replication mantığını yönetir.
-
-
-
-## 3) PossessableComponent ayarları (çok basit)
-
-Details panelinden:
+### 2.1) PossessableComponent temel ayarları (Details)
 
 * **Mode**
 
   * `Attach Only`
-    Sadece oturur, possession değişmez (chair, turret vb.)
+    Sadece attach/detach (sandalye, turret, sabit mount)
   * `Pawn Possess`
-    Driver koltuğuna geçince mount pawn’ı possess eder (araç, at vb.)
+    Driver koltuğuna girince controller mount pawn’ını possess eder (araç gibi)
 
-* **Auto Pick Seat If None** → ✔ Açık bırakılabilir
-  SeatId verilmezse ilk boş koltuğu seçer.
+* **Auto Pick Seat If None**: ✔ (önerilir)
+  SeatId verilmezse boş seat seçer.
 
-* **Skip Enter Montage While Moving** → ✔ Önerilir
-  Mount hızlı hareket ediyorsa animasyonu atlar.
+* **Skip Enter Montage While Moving**: ✔ (önerilir)
 
+* **Skip Enter Montage Speed**: örn `150`
 
+> Not: Mount hızlı gidiyorsa enter/exit montage’ları skip edilebilir. Bu durumda sistem “direkt attach/exit” yapar.
 
-## 4) Seat (Koltuk) component ekle
+---
 
-Her koltuk için **ayrı ayrı** bir component eklenir.
+# 3) Seat (Koltuk) component’lerini ekle
+
+Her koltuk için 1 adet **PossessableSeatComponent** ekle.
 
 1. **Components → Add**
-2. Arama: **PossessableSeatComponent**
-3. Ekledikten sonra isimlendirme önerisi:
+2. Ara: **PossessableSeatComponent**
+3. Örn isimler:
 
    * `Seat_Driver`
    * `Seat_P1`
    * `Seat_P2`
 
+---
 
+# 4) Seat Point (Oturma noktası) ekle ve konumlandır
 
-## 5) Seat temel ayarları
+Her seat component’in altına bir **PossessablePoint** ekleyin (önerilir).
 
-Her **PossessableSeatComponent** için:
+1. `Seat_Driver` seçili iken → **Add** → **PossessablePoint**
+2. Bu arrow’u:
 
-#### a) SeatId
+   * Karakterin oturacağı “tam noktaya” taşı
+   * Karakterin bakacağı yöne çevir (arrow yönü)
 
-* `SeatId` alanını doldur:
+> Kod: Seat component BeginPlay’de child’lar içinde ilk `PossessablePoint` bulunup `SeatPoint` olarak cache’leniyor. Yani child olarak eklersen otomatik buluyor.
 
-  * Driver koltuğu için → `Driver`
-  * Yolcu koltuğu için → `P1`, `P2` gibi
-* **Önerilir**: Hepsine unique bir SeatId ver.
+---
 
-#### b) Driver koltuğu
+# 5) Seat temel ayarları (her koltukta yapılacak)
 
-* Driver olacak koltukta:
+Her `PossessableSeatComponent` için Details panel:
 
-  * **Is Driver Seat** → ✔ Açık
+### 5.1) SeatId (çok önemli)
 
-> PawnPossess modunda sadece bu koltuk possession yapar.
+* `SeatId` ver:
 
-#### c) Weapon izni
+  * Driver: `Driver`
+  * Yolcu: `P1`, `P2` …
 
-* **Can Use Weapons**
+> Sistem seat’leri **SeatId’ye göre deterministik sıralıyor**, networkte “index karışmasın” diye SeatId öneriliyor.
 
-  * Otururken silah kullanılacaksa ✔
+### 5.2) Driver koltuğu
 
+Driver olacak seat’te:
 
+* **bIsDriverSeat**: ✔
 
-## 6) Seat Point (Oturma noktası) ekle
+### 5.3) Silah izni (opsiyonel)
 
-Karakterin tam olarak nereye oturacağını belirler.
+* **bCanUseWeapons**: gerekliyse ✔
 
-1. Seat component’i seç.
-2. **Add → PossessablePoint**
-3. Bu arrow’ı karakterin oturacağı yere taşı.
-4. Rotasyonu, karakterin bakmasını istediğin yöne çevir.
+### 5.4) Character görünürlük ve scale (opsiyonel)
 
-> Eğer eklemezsen, seat component’in kendisi kullanılır.
+* **bHideCharacterOnSeat**: oturunca karakter gizlensin mi?
+* **bOverrideCharacterScale** + **CharacterScaleOverride**: oturunca scale değişsin mi?
 
+> Sistem scale’ı cache’liyor, exit’te geri restore ediyor.
 
+---
 
-## 7) Exit (İniş) ayarları – basit kullanım
+# 6) Exit (İniş) ayarları (tam)
 
-Seat component içinde:
+Seat Details → **Seat|Exit**:
 
-* **Exit Direction**
+### 6.1) ExitDirection
 
-  * `Default` → Aynı yerde bırakır
-  * `Right / Left / Front / Back` → Offset ile indirir
-  * `Point Component` → Bir PossessablePoint kullanır
+* **Default (Same Location)**
+  Exit’te karakteri teleport etmez, olduğu yerde bırakır.
+* **Right / Left / Front / Back**
+  Seat yönüne göre offset ile indirir.
+* **Point Component**
+  Eğer seat altında “iniş point” gibi ayrı bir point kullanıyorsan onu baz alır (kod, `GetPointComponent`/`ComputeExitLocation` üzerinden).
 
-* **Exit Offset Distance**
+### 6.2) ExitOffsetDistance
 
-  * Örn: `150`
+* Right/Left/Front/Back seçtiysen mesafe: örn `150`
 
-> En basit kurulum için:
-> **Exit Direction = Right**, **150** yeterlidir.
+> Öneri: Araç gibi şeylerde genelde `Right` + `150–250` iyi olur.
 
+---
 
+# 7) Animasyon Sistemi (Enter/Exit Montaj + Notify)
 
-## 8) Animasyon kullanmıyorsan (en basit hali)
+Buradan sonrası “animasyonlu” kurulum. Animasyon istemiyorsan Enter/Exit montajlarını boş bırakıp geçebilirsin.
 
-Animasyon istemiyorsan:
+## 7.1) Montajları ata
 
-* `EnterMontage` → boş bırak
-* `ExitMontage` → boş bırak
+Seat Details → **Seat|Animation**:
 
-Bu durumda:
+* **EnterMontage**: normal giriş montajı
+* **EnterMontage_Quick**: hızlı giriş (opsiyonel)
+* **ExitMontage**: normal çıkış
+* **ExitMontage_Quick**: hızlı çıkış (opsiyonel)
 
-* Karakter **direkt attach** olur
-* Notify, MoveTo vs. gerekmez
+### Quick kuralı (önemli)
 
+* Quick istenirse ama `EnterMontage_Quick` **boşsa** → sistem animasyon oynamadan **direkt attach** eder.
+* Exit’te de benzer: quick montage boşsa → direkt exit.
 
+## 7.2) Notify ile attach/detach kontrolü
 
-## 9) Animasyon kullanacaksan (özet)
+Seat Details:
 
-* `EnterMontage` / `ExitMontage` atanır
-* Notify isimleri:
+* **bUseNotifyForAttach** (varsayılan true)
+* **bUseNotifyForDetach** (varsayılan true)
 
-  * **SeatAttach**
-  * **SeatDetach**
-* (İstersen MoveComponentTo ayarları açılır)
+Bu true ise montajın içine notify koyman gerekir.
 
-> Detaylı animasyon anlatımı ayrı bölümde yapılabilir.
+### Notify isimleri (Aynı olmalı)
 
+Seat Details’te şu isimler var ve montajda aynı isimlerle notify ekleyeceksin:
 
+* **AttachNotifyName**: `SeatAttach`
+* **DetachNotifyName**: `SeatDetach`
+* **EnterLoopNotifyName**: `AnimInstanceLoop`
 
-## 10) Test kontrol listesi
+> Kod akışı:
 
-* Mount actor’de **PossessableComponent** var mı?
-* En az 1 tane **PossessableSeatComponent** var mı?
-* SeatId’ler dolu mu?
-* Driver seat işaretli mi?
-* Player karakterinde **CharacterSeatHandler** var mı?
+* `SeatAttach` geldiğinde sistem “enter finalize” + (PawnPossess ise driver possess) yapıyor.
+* `SeatDetach` geldiğinde exit gerçekleşiyor.
+* `AnimInstanceLoop` geldiğinde handler `bSeatFullyEntered = true` yapıyor (enter tamam flag).
+
+---
+
+# 8) MoveComponentTo (Enter/Exit sırasında kaydırma) — Tam Kurulum
+
+Bu özellik: karakteri seat’e “snap” yerine animasyon sırasında capsule’ı MoveComponentTo ile yumuşak şekilde taşır.
+
+## 8.1) Enter sırasında MoveTo (Attach)
+
+Seat Details → **Seat|MoveTo|Enter**
+
+* **bUseMoveComponentToAttach**: ✔ aç
+* **AttachMoveToNotifyName**: `AttachSeatMoveTo` (varsayılan)
+* **AttachMoveOverTime**: örn `0.25`
+* **bAttachEaseIn / bAttachEaseOut**: genelde ✔
+* **bAttachForceShortestRotationPath**: genelde ✔
+
+### Montajda yapılacaklar (Enter Montage)
+
+EnterMontage timeline’ında:
+
+1. Karakter seat’e yaklaşacağı anda: **AnimNotify** ekle
+
+   * adı: `AttachSeatMoveTo`
+2. Tam oturma/bağlanma anında: **AnimNotify** ekle
+
+   * adı: `SeatAttach`
+3. Oturuş loop’a geçtiği an: **AnimNotify** ekle
+
+   * adı: `AnimInstanceLoop`
+
+> Enter akışında şu olur:
+
+* `AttachSeatMoveTo` → capsule MoveComponentTo ile seat origin’e yaklaşır
+* `SeatAttach` → MoveTo stop edilir, karakter snaplenir, state Locked olur, driver ise possess olur
+* `AnimInstanceLoop` → “fully entered” flag
+
+## 8.2) Exit sırasında MoveTo (Detach)
+
+Seat Details → **Seat|MoveTo|Exit**
+
+* **bUseMoveComponentToDetach**: ✔ aç
+* **DetachMoveToNotifyName**: `DetachSeatMoveTo` (varsayılan)
+* **DetachMoveOverTime**: örn `0.25`
+* **bDetachEaseIn / bDetachEaseOut**: genelde ✔
+* **bDetachForceShortestRotationPath**: genelde ✔
+
+### Montajda yapılacaklar (Exit Montage)
+
+ExitMontage timeline’ında:
+
+1. Karakter kalkıp “iniş noktasına doğru kayacağı” an: notify
+
+   * adı: `DetachSeatMoveTo`
+2. Tam ayrılacağı an: notify
+
+   * adı: `SeatDetach`
+
+> Exit akışında:
+
+* `DetachSeatMoveTo` → capsule seat space’te exit offset konumuna MoveComponentTo
+* `SeatDetach` → MoveTo stop + Exit_Server
+
+---
+
+# 9) Notify kaçarsa ne olur? (Fail-safe)
+
+Sistem notify’lar gelmezse “kilitli kalmasın” diye fallback timer kullanıyor:
+
+* Enter montage oynuyorsa ama `SeatAttach` notify gelmezse → montage süresi + küçük delay sonrası **FinalizeEnter_Fallback** çalışır.
+* Exit montage oynuyorsa ama `SeatDetach` notify gelmezse → montage süresi sonunda timer ile **Exit_Server** tetiklenir.
+
+> Yani notify koymayı unutursan bazen “geç de olsa” toparlar ama doğru davranış için notify’ları koyman şart.
+
+---
+
+# 10) PawnPossess modu (Driver seat sürüş)
+
+Eğer PossessableComponent → **Mode = PawnPossess** ise:
+
+* Driver seat’e girince:
+
+  * Character’ın controller’ı mount pawn’ını possess eder.
+  * `APossessableController` kullanıyorsan controller “CurrentPossessable” referansını setler.
+
+### Gereken şey:
+
+* Mount blueprint’i **Pawn** olmalı (Actor değil).
+* Driver seat’in **bIsDriverSeat** açık olmalı.
+
+> Not: Notify ile attach yapıyorsan possess işlemi `SeatAttach` anında olur.
+> Animasyon yoksa (direkt attach) possess işlemi hemen yapılır.
+
+---
+
+# 11) OnSeatEvent (Opsiyonel Blueprint Event)
+
+PossessableComponent üzerinde:
+
+* **OnSeatEvent** event’ine bind olabilirsin.
+
+Özellikle:
+
+* `SendEnterPressedEvent()` çağrıldığında eventName `"EnterPressed"` olarak broadcast edilir.
+
+Bu sistemle:
+
+* “E’ye basıldı, mount bunu yakalasın, UI açsın” gibi şeyler yapılabilir.
+
+---
+
+# 12) Hızlı kontrol listesi (tam)
+
+Mount actor blueprint’inde:
+
+✅ **PossessableComponent** eklendi
+✅ Seat sayısı kadar **PossessableSeatComponent** eklendi
+✅ Her seat’e **SeatId** verildi (Driver, P1, P2…)
+✅ Driver seat’te **bIsDriverSeat** açık
+✅ Her seat’in altına **PossessablePoint** eklendi ve doğru konum/rotasyonda
+✅ Animasyon kullanılıyorsa:
+
+* EnterMontage / ExitMontage atandı
+* Notify isimleri montajda birebir aynı:
+
+  * `SeatAttach`
+  * `SeatDetach`
+  * `AnimInstanceLoop`
+  * (MoveTo varsa) `AttachSeatMoveTo` / `DetachSeatMoveTo`
+
+---
