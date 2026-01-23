@@ -199,6 +199,9 @@ Seat Details’te şu isimler var ve montajda aynı isimlerle notify ekleyeceksi
 * `SeatAttach` geldiğinde sistem “enter finalize” + (PawnPossess ise driver possess) yapıyor.
 * `SeatDetach` geldiğinde exit gerçekleşiyor.
 * `AnimInstanceLoop` geldiğinde handler `bSeatFullyEntered = true` yapıyor (enter tamam flag).
+* `AnimInstanceLoop` enter montage varsa animasyonun ortalarına ekleyebilirsiniz
+
+<img width="600" height="139" alt="image" src="https://github.com/user-attachments/assets/188e6acb-7237-49d9-950e-08751ddc8cc4" />
 
 ---
 
