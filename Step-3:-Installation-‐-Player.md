@@ -33,10 +33,15 @@ Bu bölümde oyuncu karakterine **Possessable System**’i ekliyoruz. Sadece ger
 
 Karaktere eklediğimiz BPI_SeatLink Interfaces sayesinde karakterimizin fonksiyonlar bölümünün altında Interfaces Kategorisine Yeni bir fonksiyon eklenecek **Get Seat Link** bu fonksiyonu açıp CharacterSeatHandler componenti bağlayınız
 
-<img width="805" height="268" alt="image" src="https://github.com/user-attachments/assets/9ac0252a-259a-498d-8325-7466c03256fc" />
+<img width="800" height="268" alt="image" src="https://github.com/user-attachments/assets/9ac0252a-259a-498d-8325-7466c03256fc" />
 
+## 5) Dişardan gelen hasarı ayarlama
 
-## 5) Karakter tarafında kullanacağın hazır node’lar
+Eğer karakteriniz bir aktöre bindiğinde hasar alacaksa CharacterSeatHandler componentin detaylar bölümünden BulletCollisionu merminizin çarpıştığı collision kanalı seçebilirsiniz
+
+<img width="800" height="388" alt="image" src="https://github.com/user-attachments/assets/2927acf2-1fee-4844-abe2-d0519c82c37a" />
+
+## 6) Karakter tarafında kullanacağın hazır node’lar
 
 Artık karakter blueprint’inde şu node’ları kullanabilirsin:
 
@@ -51,7 +56,7 @@ Artık karakter blueprint’inde şu node’ları kullanabilirsin:
 
   * Input: `TargetSeatId` (ör: `Driver`, `P1`, `P2`)
 
-## 6) Önerilen basit kullanım (Input ile)
+## 7) Önerilen basit kullanım (Input ile)
 
 Karakter blueprint’inde (Event Graph):
 
