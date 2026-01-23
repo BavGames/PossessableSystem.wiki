@@ -106,6 +106,7 @@ AnimGraph Paneline girelim Ekranın boş bir yerine sağ tıklayıp arama yerine
 <img width="800" height="230" alt="image" src="https://github.com/user-attachments/assets/0bdc4016-2fb8-41ad-b934-96c12a8a41b3" />
 
 Şimdi `ABP_Anim_Graph_Mount` ve `IK_Possesable_Layer` fonksiyonlarını birleştirelim ve cacheye dahil edelim
-Böyle görünecek
+
+Böyle görünecek:
 
 <img width="800" height="171" alt="image" src="https://github.com/user-attachments/assets/e2ca2803-7744-42a6-a584-145b6065590b" />
