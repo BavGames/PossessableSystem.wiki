@@ -110,3 +110,14 @@ AnimGraph Paneline girelim Ekranın boş bir yerine sağ tıklayıp arama yerine
 Böyle görünecek:
 
 <img width="800" height="171" alt="image" src="https://github.com/user-attachments/assets/e2ca2803-7744-42a6-a584-145b6065590b" />
+
+Son olarak Output Pose Bağlantısına `Blend Poses by bool` bağlayarak yaptığımız işlemleri bağlayalım burda daha sonra Animasyon montage kullanacağımız için montagelerde kullanılacak slot ismini Slot 'DefaultSlot' `Blend Poses by bool` sonrasına bağlamanız gerekiyor siz hangisini kullanıyorsanız onu bağlayabilirsiniz
+
+<img width="800" height="211" alt="image" src="https://github.com/user-attachments/assets/5de75ea3-2c3e-47d8-859e-c9bdb76d5e89" />
+
+Bütün kodların son ve örnek hali 
+
+<img width="800" height="260" alt="image" src="https://github.com/user-attachments/assets/01055072-3143-44a6-97bb-c6a6ab313ee5" />
+
+
+> Ayrıca bütün bu işlemler örnek projede mevcut istersenizörnek projeyi indirip kodları kopyalarsınız isterseniz bakıp nasıl yapıldığını görebilirsiniz
