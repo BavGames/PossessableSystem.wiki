@@ -314,10 +314,15 @@ PossessableComponent üzerinde:
 Özellikle:
 
 * `SendEnterPressedEvent()` çağrıldığında eventName `"EnterPressed"` olarak broadcast edilir.
+* `OnSeatEvent` Animasyon içindeki Notifyleri dinler ve notify name seat id olarak blueprinte yollar
 
 Bu sistemle:
 
 * “E’ye basıldı, mount bunu yakalasın, UI açsın” gibi şeyler yapılabilir.
+* Enter exit animasyonun içine opendoor closedoor gibi notifyler ekleyip oyuncu arabadan inince animasyonla beraber kapısını açabilirsin 
+> Moduler olduğu için aklına nasıl bir fikir geliyorsa öyle yazabilirsin 
+
+<img width="600" height="207" alt="image" src="https://github.com/user-attachments/assets/6482945b-7136-4302-a3c3-8418f8f952fe" />
 
 ---
 
