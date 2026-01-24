@@ -31,3 +31,12 @@ Daha önce eklediğimiz PossessableSeatComponentleri seçip IK Ayarlarını aç�
 Bu resimde Make Array [0] indexi bu koltukta kullanılacak
 
 <img width="800" height="190" alt="image" src="https://github.com/user-attachments/assets/b8d85a5f-e83d-4105-8af9-dc0e2de7e1c7" />
+
+Şimdi make arraydaki bu indexleri Split Struct Pin diyerek açalım ve hangi eller bağlanacaksa onları true olarak işaretleyelim her iki elde bağlanacaksa her iki elide true olarak işaretleyebilirsiniz
+
+<img width="800" height="320" alt="image" src="https://github.com/user-attachments/assets/30b6b061-1a14-4d9f-98e9-e75d89578c3a" />
+
+Son olarak benim araba için yaptığım örnek bağlantı böyle burda bir kaç bollean eklediğim görünüyor araç içindeyken kornaya basma aracın başka yerlerini tutma gibi modüler işlemler için kullanıyorum siz istediğiniz gibi bunu ayarlayabilirsiniz
+
+<img width="800" height="577" alt="image" src="https://github.com/user-attachments/assets/45ef84ff-d6d9-4ffc-bb6d-4893c135aa8b" />
+
