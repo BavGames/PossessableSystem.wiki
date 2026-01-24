@@ -1,6 +1,6 @@
 ## Installation ‐ Hand
 
-### Bu sistemde Hand kurulumu nedir?
+**Bu sistemde Hand kurulumu nedir?**
 
 Hand kurulumu ellerinizin bindiği actörde belirlediğiniz konumlara bağlanmasını sağlar **Step 4: Installation ‐ Player AnimBP** sayfasında bunun animasyon için kurulumunu sağladık şimdi bindiğimiz actörde bunun kurulumunu yapacağız
 
