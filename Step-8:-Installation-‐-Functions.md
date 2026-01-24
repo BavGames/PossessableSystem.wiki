@@ -1,5 +1,7 @@
 # Installation – Functions
 
+Bu projenin içinde etkileşim sistemi bulunmamaktadır bu yüzden fonksiyonların amaçları aşağıda yazılmıştır örnek projede basit bir etkileşim sistemi mevcuttur lakin sizin projenizde bir etkileşim sistemi varsa kendi projenizdeki etkileşim sistemini kullanmanız daha iyi olacaktır;
+
 Bu bölümde Possessable System içinde Blueprint’ten çağırabileceğiniz fonksiyonlar anlatılır.
 
 ---
