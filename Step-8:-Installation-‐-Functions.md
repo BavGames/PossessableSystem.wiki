@@ -176,3 +176,9 @@ Karakterde tutulan seat animasyon verilerini sıfırlar.
 
 > Not: SeatComponent genellikle “fonksiyon çağırılan” bir şey değil, daha çok **ayar yapılan** bir component’tir.
 > Blueprint’te daha çok `Is Seat Occupied` gibi fonksiyonlara “Target Seat” olarak verilir.
+
+---
+
+> Ayrıca bütün bu işlemler örnek projede mevcut isterseniz örnek projeyi indirip kodları kopyalarsınız isterseniz bakıp nasıl yapıldığını görebilirsiniz
+
+> Bu dökümanda anlatılandan daha fazlası var projede sadece herşeyi böyle detaylı anlatmak işleri karıştırabilir örnek projeyi inceleyebilir yada isterseniz bizimle discord sunucumuz üzerinden ulaşıp tartışabilirsiniz
