@@ -6,6 +6,8 @@ Koltuklar blend spaces desteklidir tabi burdaki blend spacesleri kullanmak zorun
 Bazı actörler örnek (At, motor) gibi binilebilir actörlerde blend spaces biraz daha gerçekçilik katabilir sağa sola dönmede veya hızlanma yavaşlama gibi durumlarda karakterinizin actör üzerindeki hareketlerini ayarlamak için kullanılır 
 İsterseniz Blend Spaces1D veya Blend Spaces3D kullanabilirsiniz Koltuktaki blend spaces ikisinide destekler eğer Blend Spaces3D kullanacaksanız rotasyonu actörün içinden göndermeniz gerekiyor ben aşağıda örnek rotasyon göndermeyi aşağıda gösteriyorum siz projenizdeki actöre göre istediğiniz rotasyonu gönderebilirsiniz
 
+<img width="800" height="120" alt="image" src="https://github.com/user-attachments/assets/d204c723-7726-4e48-bc76-ff35041a9ce2" />
+
 ---
 
 ## Installation
