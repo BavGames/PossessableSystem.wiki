@@ -22,3 +22,10 @@ Bazı actörler örnek (At, motor) gibi binilebilir actörlerde blend spaces bir
 After adding BPI_AnimBoneSettings, a new function named **Get Mounted Rotate** will appear under the Interfaces section. Open this function.
 
 <img width="800" height="149" alt="image" src="https://github.com/user-attachments/assets/b5201ab4-ec36-4908-858d-4219166c4838" />
+
+---
+
+Burda gönderdiğiniz rotasyon blend spacese otomatik işlenecektir ben örnek actörün hızına göre rotasyonu gönderiyorum aşağıdaki resimdeki gibi yapabilirsiniz
+
+<img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/bb4c0118-4712-4c68-89a5-11d8386add41" />
+
