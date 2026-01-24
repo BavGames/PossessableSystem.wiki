@@ -1,150 +1,165 @@
-## PlayerController (PossessableController) – Ne İşe Yarar, Neden Var?
+## PlayerController (PossessableController) – What It Does and Why It Exists
 
-Bu bölümde **APossessableController**’ın ne işe yaradığını, hangi durumda gerekli olduğunu ve neden projeye eklendiğini anlatıyoruz.
-
----
-
-## Genel Amaç
-
-**PossessableController**, özellikle **PawnPossess** modunda çalışan mount’lar (araç, at vb.) için yazılmış **yardımcı bir PlayerController**’dır.
-
-Temel amacı:
-
-* Driver koltuğuna girildiğinde yapılan **possession** işlemini güvenli şekilde takip etmek
-* Oyuncu oyundan çıkarsa / pawn yok olursa:
-
-  * Mount üzerinde “driver koltuğunun” **boşta kalmamasını**
-  * Seat state’in **temizlenmesini**
-  * Controller–Mount ilişkisini kontrollü şekilde yönetmek
-
-Kısaca:
-👉 *“Oyuncu driver iken oyundan çıkarsa sistem bozulmasın”* diye vardır.
-
-Kullanılmazsa ne olur:
- * PossessableController isteğe bağlı kullanabilirsiniz zorunlu kullanılan birşey değildir ama kullanmazsanız özellikle multiplayer oyunlarda eğer bir araç sürücüsüyseniz ve oyundan çıkarsanız aracınız oyundan silinir ama sizin karakteriniz oyunda kalmaya devam edecektir ama kullanırsanız oyundan çıktığınız zaman sizi araçtan atar ve karakterinizi siler
+This section explains **what `APossessableController` is**, **when it is needed**, and **why it was added to the project**.
 
 ---
 
-## Ne Zaman Gereklidir?
+## General Purpose
 
-### ✔ GEREKLİ
+**PossessableController** is a **helper PlayerController** designed mainly for mounts (vehicles, horses, etc.) that operate in **PawnPossess** mode.
 
-Eğer:
+Its main goals are:
 
-* **PossessableComponent → Mode = PawnPossess** kullanıyorsan
-* Oyuncu bir mount’u (araç, at vb.) **gerçekten sürüyorsa**
-* Multiplayer’da “disconnect / leave game” senaryoları varsa
+* Safely tracking the **possession** process when entering the driver seat
+* Handling edge cases when a player leaves the game or their pawn is destroyed:
 
-👉 **PossessableController kullanılması önerilir.**
+  * Preventing the **driver seat from remaining occupied**
+  * Ensuring seat state is **properly cleaned up**
+  * Managing the Controller–Mount relationship in a controlled way
 
-### ❌ GEREKSİZ
+In short:
+👉 *It exists to prevent the system from breaking if a driver leaves the game.*
 
-Eğer:
+### What happens if you don’t use it?
 
-* Sadece sandalye, turret gibi şeyler var
-* Mode = **AttachOnly**
-* Possession hiç değişmiyorsa
+Using `PossessableController` is **optional**, not mandatory.
+However, if you don’t use it—especially in **multiplayer**:
 
-👉 Normal PlayerController yeterlidir.
+* If you are driving a vehicle and disconnect:
 
----
+  * The **vehicle may be destroyed**
+  * Your **character may remain in the world**
+* When using `PossessableController`:
 
-## Sistem Nasıl Çalışır?
-
-### 1) Driver koltuğuna girildiğinde
-
-* PossessableComponent, driver seat’e girildiğini algılar.
-* Eğer Mode = PawnPossess ise:
-
-  * PlayerController, mount pawn’ını **Possess** eder.
-  * Eğer controller tipi **APossessableController** ise:
-
-    * `SetCurrentPossessable()` çağrılır.
-    * Controller, şu an hangi mount’u sürdüğünü **biliyor** olur.
+  * You are automatically ejected from the vehicle
+  * Your character is cleaned up correctly on disconnect
 
 ---
 
-### 2) Oyuncu oyundan çıkarsa (PawnLeavingGame)
+## When Is It Required?
 
-`APossessableController::PawnLeavingGame()` override edilmiştir.
+### ✔ REQUIRED / STRONGLY RECOMMENDED
 
-Bu fonksiyon şunları yapar:
+If:
 
-1. Eğer controller bir pawn’a sahipse
-2. Ve hâlâ bir mount’a bağlıysa (`CurrentPossessable` doluysa):
+* `PossessableComponent → Mode = PawnPossess`
+* The player **actually drives** a mount (vehicle, horse, etc.)
+* Your project includes **multiplayer disconnect / leave game** scenarios
 
-   * **Driver seat otomatik olarak exit edilir**
-   * Yani:
-
-     * Occupants array temizlenir
-     * Driver koltuğu boşaltılır
-     * Diğer client’lar için state doğru kalır
-
-Bu, şu bug’ı önler:
-
-> “Oyuncu DC oldu ama araç hâlâ sürülüyor gibi görünüyor”
+👉 **Using `PossessableController` is highly recommended.**
 
 ---
 
-### 3) Pawn yok edilsin mi? (bDestroyPawnOnLeave)
+### ❌ NOT NECESSARY
 
-`PossessableController` içinde şu ayar vardır:
+If:
+
+* You only use chairs, turrets, or static mounts
+* `Mode = AttachOnly`
+* Possession never changes
+
+👉 A normal `PlayerController` is sufficient.
+
+---
+
+## How the System Works
+
+### 1) When Entering the Driver Seat
+
+* `PossessableComponent` detects that the driver seat is entered.
+* If `Mode = PawnPossess`:
+
+  * The `PlayerController` **possesses** the mount pawn.
+  * If the controller type is **`APossessableController`**:
+
+    * `SetCurrentPossessable()` is called
+    * The controller now **knows which mount it is driving**
+
+---
+
+### 2) When the Player Leaves the Game (`PawnLeavingGame`)
+
+`APossessableController::PawnLeavingGame()` is overridden.
+
+This function does the following:
+
+1. If the controller currently possesses a pawn
+2. And it is still linked to a mount (`CurrentPossessable` is valid):
+
+   * The **driver seat is automatically exited**
+   * Meaning:
+
+     * The occupants array is cleaned
+     * The driver seat is freed
+     * Other clients see the correct state
+
+This prevents the classic bug:
+
+> “The player disconnected, but the vehicle still looks like it’s being driven.”
+
+---
+
+### 3) Should the Pawn Be Destroyed? (`bDestroyPawnOnLeave`)
+
+`PossessableController` exposes the following setting:
 
 ```cpp
 bDestroyPawnOnLeave
 ```
 
-#### true (varsayılan)
+#### `true` (default)
 
-* Unreal Engine’in default davranışı çalışır
-* Pawn cleanup + destroy yapılır
+* Unreal Engine’s default behavior
+* Pawn is cleaned up and destroyed
 
-#### false
+#### `false`
 
-* Pawn **destroy edilmez**
-* Controller pawn’dan ayrılır (`UnPossess`)
-* Pawn sahnede kalır
+* Pawn is **not destroyed**
+* Controller **unpossesses** the pawn
+* Pawn remains in the world
 
-Bu şu senaryolar için faydalıdır:
+This is useful for scenarios like:
 
-* Oyuncu DC olunca karakterinin **donup kalması**
-* AI devralması
-* Spectator sistemleri
-
----
-
-## Blueprint Tarafında Kurulum
-
-### 1) PlayerController’ı değiştir
-
-* Project Settings → Maps & Modes
-* **Player Controller Class**:
-
-  * `BP_PossessableController` (APossessableController’dan türetilmiş)
-
-Ya da GameMode içinde:
-
-* `PlayerControllerClass` olarak ayarla.
+* Character freezing in place after disconnect
+* AI taking over the pawn
+* Spectator systems
 
 ---
 
-### 2) Ekstra Blueprint işi var mı?
+## Blueprint Setup
 
-Hayır.
-Bu controller **tamamen otomatik** çalışır.
+### 1) Change the PlayerController
 
-* Manuel node çağırman gerekmez
-* Enter / Exit logic’iyle doğrudan uğraşmaz
-* Sadece **edge-case cleanup** için vardır
+From **Project Settings → Maps & Modes**:
+
+* Set **Player Controller Class** to:
+
+  * `BP_PossessableController` (derived from `APossessableController`)
+
+Or inside your **GameMode**:
+
+* Set `PlayerControllerClass` accordingly
+* If you already have a custom PlayerController, you can simply change its parent class to `PossessableController`
 
 ---
 
-## Özet (Kısa Kısa)
+### 2) Is Any Extra Blueprint Work Required?
 
-* **APossessableController**, PawnPossess modunun güvenlik kemeridir
-* Oyuncu mount sürerken oyundan çıkarsa:
+No.
+This controller works **fully automatically**.
 
-  * Driver koltuğunu otomatik boşaltır
-  * Seat state’in bozulmasını engeller
-* AttachOnly modunda şart değildir
-* Multiplayer projelerde **şiddetle önerilir**
+* No manual node calls required
+* Does not interfere directly with Enter / Exit logic
+* Exists purely for **edge-case cleanup and safety**
+
+---
+
+## Summary (TL;DR)
+
+* **`APossessableController`** is the safety belt of **PawnPossess** mode
+* If a player disconnects while driving a mount:
+
+  * The driver seat is automatically released
+  * Seat state remains consistent
+* Not required for AttachOnly mode
+* **Strongly recommended for multiplayer projects**
