@@ -147,6 +147,20 @@ Karakterin bulunduğu mount içinde başka bir koltuğa geçmesini ister.
 
 ---
 
+CharacterSeatHandler – Blueprint’ten Okunan State’ler (Fonksiyon Değil)
+
+Bunlar fonksiyon değil, Blueprint’te Read Only olarak okunan değişkenlerdir:
+
+bCanUseWeapons
+
+Karakterin şu anki koltukta silah kullanıp kullanamayacağını belirtir.
+
+Değer, oturulan PossessableSeatComponent içindeki bCanUseWeapons ayarından gelir.
+
+<img width="500" height="99" alt="image" src="https://github.com/user-attachments/assets/68e478cd-6604-49df-b464-47b65ad8f460" />
+
+---
+
 ### **Clear Seat Anim Data**
 
 Karakterde tutulan seat animasyon verilerini sıfırlar.
