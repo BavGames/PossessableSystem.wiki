@@ -1,1 +1,1 @@
-https://discord.gg/nkAWDqfMm2
+[![](https://img.shields.io/badge/DISCORD-5865F2?style=for-the-badge)](https://discord.gg/nkAWDqfMm2)
