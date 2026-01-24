@@ -326,6 +326,10 @@ Bu sistemle:
 
 ---
 
-# 12) Not
+# 12) Idle Ve Blend Spaces
+
+Animasyonlar bölümünde Idle ve Blend Spaces [2D] veya [3D] ekleyebilirsinz Blend spaces eklemek istemezseniz Idle eklemeniz zorunludur blend spaces zorunlu değildir
+
+<img width="600" height="120" alt="image" src="https://github.com/user-attachments/assets/2fc95055-e726-4b68-9f4c-596dc3cda598" />
 
 > Ayrıca bütün bu işlemler örnek projede mevcut isterseniz örnek projeyi indirip kodları kopyalarsınız isterseniz bakıp nasıl yapıldığını görebilirsiniz
