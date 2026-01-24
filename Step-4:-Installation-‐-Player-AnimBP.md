@@ -1,123 +1,170 @@
-## Installation – Player AnimBP (Animasyon Blueprint Karakter Kurulumu)
+## Installation – Player AnimBP (Animation Blueprint Setup)
 
-Bu bölümde oyuncunun Animasyon Blueprintine **Possessable System**’i ekliyoruz. Sadece gerekli component’leri ekleyip, blueprint tarafında çağırabileceğimiz node’ları hazır hale getireceğiz.
+In this section, we add the **Possessable System** to the player’s **Animation Blueprint**.
+We will only prepare the required references and nodes so they can be used inside the AnimBP.
 
-## 1) Karakterin Animasyon Blueprint’ini aç
+---
 
-1. Content Browser’dan **Player Animasyon Blueprint**’ini bul (ör: `ABP_Manny`).
-2. Üzerine çift tıkla ve aç.
+## 1) Open the Character Animation Blueprint
 
-## 2) Animasyon blueprintin Event Blueprint Begin Play eventinden `Character Seat Handler` Componenti çağırıp bir değişkene kaydedelim
+1. In the Content Browser, locate the **Player Animation Blueprint** (e.g. `ABP_Manny`).
+2. Double-click it to open.
 
-1. AnimBP Event Graph Paneline Sağ Tıklayın
-2. Arama Bölümüne `Blueprint Begin Play` yazın ve çıkan eventi seçin
-3. Karakterimizin referansını get edin ve Get Seat Link (Message) fonkiyonunu çağırın
-4. Get Seat Link (Message) fonkiyonundan Seat Link Çıkışına sağ tıklayıp Promote To Variable Seçeneğine Tıklayın 
-5. Son olarak aşağıdaki resimdeki gibi görünmeli
+---
+
+## 2) Get the `CharacterSeatHandler` Component on Begin Play and Store It
+
+We will fetch the `CharacterSeatHandler` from the character when the AnimBP starts and store it in a variable.
+
+1. Right-click in the **AnimBP Event Graph** panel.
+2. Search for **Blueprint Begin Play** and add the event.
+3. Get the character reference and call **Get Seat Link (Message)**.
+4. From the **Seat Link** output pin, right-click and select **Promote to Variable**.
+5. The setup should look like the image below.
 
 <img width="800" height="200" alt="image" src="https://github.com/user-attachments/assets/7064b8e0-731e-4c7b-8225-fdc0a98aa95f" />
 
+> The Seat Handler is now accessible inside the Animation Blueprint.
 
-> Artık Animasyon blueprintimize seat handleri ekledik
+---
 
-## 3) Seat Handler tarafında kullanacağın hazır node’lar
+## 3) Available Nodes on the Seat Handler Side
 
-Artık AnimBP blueprint’inde şu node’ları kullanabilirsin:
+You can now use the following nodes inside the AnimBP:
 
 * **Seat Fully Entered**
-  Karakter şu an bir mount üzerinde mi?
-* **Current Use Two HandIK**
-  Karakterimizin Kolları Bindiğimiz aktörün herhangi bir yerine bağlanacakmı?
+  Checks whether the character is fully seated on a mount.
 
-* **Two HandIK Index**
-  Karakterimizin Kollarının bağlanacağı Koltuğa ait index
+* **Current Use Two Hand IK**
+  Determines whether the character’s arms should be attached to any part of the mounted actor.
 
-## 4) Önerilen basit kullanım
+* **Two Hand IK Index**
+  The index of the seat used for arm attachment.
 
-İlk başta karakterimizin bir koltuğa oturup oturmadığına dair bilgisini AnimBP içinde saklamamız gerekiyor bunun içinde `Evet Blueprint Update Animation` eventine Seat Handlerden `SeatFullyEntered` booleanını çağırıp kaydedelim aşağıdaki gibi görünmeli
+---
+
+## 4) Recommended Basic Usage
+
+First, we need to store whether the character is seated inside the AnimBP.
+
+1. In the **Event Blueprint Update Animation** event, call **SeatFullyEntered** from the Seat Handler.
+2. Save the result to a boolean variable.
+
+The setup should look like this:
 
 <img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/196fe2a4-b6d2-466e-916a-13118607ad4e" />
 
+> The Animation Blueprint now knows whether the character is seated on an actor.
 
-> Artık Animasyon blueprintimiz Bir aktöre oturup oturmadığımızı bilecek
+---
 
-## 5) AnimBP Bone Ayarları (İsteğe bağlı)
+## 5) AnimBP Bone Settings (Optional)
 
-Şimdi Karakterimizin kolları bindiğimiz actörün bir yerlerine bağlanacaksa bunun ile ilgili değişkenleri animasyon bluerintine tanımlamamız gerekecek öncelikler `BoneSettings` adında bir fonsiyon oluşturalım ve aşağıdaki görseldeki gibi değişkenlerimizi çağıralım 
+If the character’s arms will be attached to parts of the mounted actor, we need to define related variables in the AnimBP.
+
+1. Create a function named **BoneSettings**.
+2. Inside this function, define and set the variables as shown below.
 
 <img width="800" height="392" alt="image" src="https://github.com/user-attachments/assets/dd17b242-1963-400a-87c9-a41eae656a4c" />
 
-Kurduğumuz bu fonksiyonu `SeatFullyEntered` değişkeninin set edildiği kısma bağlayalım aşağıdaki görselde olduğu gibi  
+3. Call this function when **SeatFullyEntered** is set, as shown below.
 
 <img width="800" height="237" alt="image" src="https://github.com/user-attachments/assets/3097def3-578f-4206-a844-d08775cad64f" />
 
-## 6) Animasyon Layer
+---
 
-Şimdi Karakterimizin kollarını ayarlamak için bir Animasyon Layer ekleyelim ismi önemli olmasada biz `IK_Possesable_Layer` ismini verdik
+## 6) Animation Layer
 
-Şimdi IK_Possesable_Layer fonksiyonuna girelim ve detaylar panelinden Yeni bir input ekleyelim
+Now, let’s add an **Animation Layer** to control the character’s arms.
+
+1. Create a new Animation Layer (the name is optional, we used `IK_Possesable_Layer`).
+2. Open the `IK_Possesable_Layer` function.
+3. From the **Details** panel, add a new input.
 
 <img width="800" height="308" alt="image" src="https://github.com/user-attachments/assets/b3b73589-52c3-400d-9652-2faf36c2c2e7" />
 
-Şimdi eklediğimiz inputu daha sonra çağırmak için cacheye ekleyelim
+4. Cache the input so it can be reused later.
 
 <img width="800" height="294" alt="image" src="https://github.com/user-attachments/assets/381b7637-8802-4087-8b60-6a945b3bbf3f" />
 
-Bu işlem gereksiz kullanımlar için performansı düşürebilir bu yüzden kullanılmadığında kapatmak için Outputa bir Blend Poses by bool bağlayalım ve seat handlerden `UseTwoHandIK` ile kontrol edelim
+To avoid unnecessary processing, we disable this logic when it’s not needed:
+
+5. Add **Blend Poses by Bool** to the output.
+6. Control it using **UseTwoHandIK** from the Seat Handler.
 
 <img width="800" height="817" alt="image" src="https://github.com/user-attachments/assets/dec147ce-9497-44e1-a0de-d7998cc74f05" />
 
-Şimdi blend posses by boolun false girişine daha önce eklediğimiz BoneConnector Nodunu çağıralım
+7. Connect the previously added **BoneConnector** node to the **False** input.
 
 <img width="800" height="407" alt="image" src="https://github.com/user-attachments/assets/332d18f7-3315-49fd-b3b4-f51f943ebdd9" />
 
-Burdaki amaç eğer bir koltuğa binmemişsek veya bindiğimiz koltukta Kolları bir yere bağladığımız sistem o koltuk için çalışmayacaksa boşuna işlem yapmasın diye boş veri yolluyoruz bu işlem yükünü hafifletecektir
+> The purpose here is to avoid unnecessary calculations when the character is not seated or when the current seat does not use arm attachment.
+> Sending an empty pose reduces processing cost.
 
-Şimdi Blend poses by boolun true girişini ayarlayalım 
+---
 
-Two Bone IK ve Transform (Modify) Bone fonksiyonlarını çağıralım çağırdığımız bu fonksiyonları blend poses by bool true girişine bağlayalım
+### True Branch Setup
+
+1. Add **Two Bone IK** and **Transform (Modify) Bone** nodes.
+2. Connect them to the **True** input of **Blend Poses by Bool**.
 
 <img width="800" height="332" alt="image" src="https://github.com/user-attachments/assets/027565bd-7117-4cd7-adb2-0d5d973f169f" />
 
-Şimdi Two Bone IK ve Transform (Modify) Bone Ayarlarını Details penceresinden aşağıdaki gibi ayarlayalım
-
+3. Configure **Two Bone IK** and **Transform (Modify) Bone** settings from the Details panel as shown below.
 
 <img width="800" height="726" alt="Frame 75" src="https://github.com/user-attachments/assets/1ae682e5-c327-4e63-abde-f9a1524d5090" />
 
-Bu Sağ El içindi Şimdi Two Bone IK ve Transform (Modify) Bone Fonksiyonlarını çoğaltıp Sol el içinde Aynı şeyleri yapın ve Son Hali böyle görünecek
+This setup is for the **right hand**.
+
+4. Duplicate the **Two Bone IK** and **Transform (Modify) Bone** nodes and apply the same logic for the **left hand**.
+
+Final result:
 
 <img width="800" height="428" alt="image" src="https://github.com/user-attachments/assets/7334058a-8ca9-4840-a175-181e62b4f656" />
 
-Şimdi bu fonksiyonlara Daha önce `BoneSettings` fonksiyonundan ayarladığımız Transformları verelim aşağıdaki gibi 
+5. Finally, feed the transforms configured in the **BoneSettings** function into these nodes.
 
 <img width="800" height="522" alt="image" src="https://github.com/user-attachments/assets/1fa5ba3e-b6aa-4ade-a6d9-d89bde0f31e7" />
 
-## 7) Animasyon Linked
+---
 
-Animasyon blueprint için son aşamaya geldik şimdi bu kurduğumuz fonksiyonları tek tek işleyelim
+## 7) Animation Linking
 
-AnimGraph Paneline girelim Ekranın boş bir yerine sağ tıklayıp arama yerine `ABP_Anim_Graph_Mount` yazalım ve çıkan ABP_Anim_Graph_Mount fonksiyonunu seçelim
+We’ve reached the final stage of the Animation Blueprint setup.
+
+1. Open the **AnimGraph** panel.
+2. Right-click on an empty area and search for `ABP_Anim_Graph_Mount`.
+3. Select the `ABP_Anim_Graph_Mount` function.
 
 <img width="800" height="455" alt="image" src="https://github.com/user-attachments/assets/a239d00a-1936-4645-a928-8928304a679b" />
 
-
-Şimdi eklediğimiz bu `ABP_Anim_Graph_Mount` fonksiyonunu seçip detaylar penceresinden `SeatLink` için `Expose As Pin` seçeneğini işaretleyelim
+4. Select the added function and, from the Details panel, enable **Expose As Pin** for `SeatLink`.
 
 <img width="800" height="230" alt="image" src="https://github.com/user-attachments/assets/0bdc4016-2fb8-41ad-b934-96c12a8a41b3" />
 
-Şimdi `ABP_Anim_Graph_Mount` ve `IK_Possesable_Layer` fonksiyonlarını birleştirelim ve cacheye dahil edelim
+5. Connect `ABP_Anim_Graph_Mount` and `IK_Possesable_Layer`, then cache the result.
 
-Böyle görünecek:
+Final layout:
 
 <img width="800" height="171" alt="image" src="https://github.com/user-attachments/assets/e2ca2803-7744-42a6-a584-145b6065590b" />
 
-Son olarak Output Pose Bağlantısına `Blend Poses by bool` bağlayarak yaptığımız işlemleri bağlayalım burda daha sonra Animasyon montage kullanacağımız için montagelerde kullanılacak slot ismini Slot 'DefaultSlot' `Blend Poses by bool` sonrasına bağlamanız gerekiyor siz hangisini kullanıyorsanız onu bağlayabilirsiniz
+6. Connect a **Blend Poses by Bool** node to the **Output Pose**.
+
+Since animation montages will be used later, make sure to connect the montage slot (e.g. `DefaultSlot`) **after** the Blend Poses by Bool node.
+You can use any slot name that fits your setup.
 
 <img width="800" height="211" alt="image" src="https://github.com/user-attachments/assets/5de75ea3-2c3e-47d8-859e-c9bdb76d5e89" />
 
-Bütün kodların son ve örnek hali 
+---
+
+### Final Result
+
+Below is an example of the final setup with all nodes connected:
 
 <img width="800" height="260" alt="image" src="https://github.com/user-attachments/assets/01055072-3143-44a6-97bb-c6a6ab313ee5" />
 
+> **Note:**
+> All of these setups are included in the sample project.
+> You can either copy the code directly or review the project to understand how everything is implemented.
 
-> Ayrıca bütün bu işlemler örnek projede mevcut isterseniz örnek projeyi indirip kodları kopyalarsınız isterseniz bakıp nasıl yapıldığını görebilirsiniz
+---
