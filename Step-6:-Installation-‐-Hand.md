@@ -40,3 +40,4 @@ Son olarak benim araba için yaptığım örnek bağlantı böyle burda bir kaç
 
 <img width="800" height="577" alt="image" src="https://github.com/user-attachments/assets/45ef84ff-d6d9-4ffc-bb6d-4893c135aa8b" />
 
+> Ayrıca bütün bu işlemler örnek projede mevcut isterseniz örnek projeyi indirip kodları kopyalarsınız isterseniz bakıp nasıl yapıldığını görebilirsiniz
