@@ -8,7 +8,6 @@ Bazı actörler örnek (At, motor) gibi binilebilir actörlerde blend spaces bir
 
 <img width="800" height="120" alt="image" src="https://github.com/user-attachments/assets/d204c723-7726-4e48-bc76-ff35041a9ce2" />
 
----
 
 ## Installation
 
