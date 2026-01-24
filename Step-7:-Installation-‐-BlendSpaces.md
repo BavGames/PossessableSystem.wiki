@@ -6,3 +6,15 @@ Koltuklar blend spaces desteklidir tabi burdaki blend spacesleri kullanmak zorun
 Bazı actörler örnek (At, motor) gibi binilebilir actörlerde blend spaces biraz daha gerçekçilik katabilir sağa sola dönmede veya hızlanma yavaşlama gibi durumlarda karakterinizin actör üzerindeki hareketlerini ayarlamak için kullanılır 
 İsterseniz Blend Spaces1D veya Blend Spaces3D kullanabilirsiniz Koltuktaki blend spaces ikisinide destekler eğer Blend Spaces3D kullanacaksanız rotasyonu actörün içinden göndermeniz gerekiyor ben aşağıda örnek rotasyon göndermeyi aşağıda gösteriyorum siz projenizdeki actöre göre istediğiniz rotasyonu gönderebilirsiniz
 
+---
+
+## Installation
+
+1. Open the Blueprint class of the actor you want to configure.
+2. From the top menu, click **Class Settings**.
+3. In the **Interfaces** section, click **Add**.
+4. Search for **BPI_AnimBoneSettings** and select the interface.
+
+<img width="800" height="198" alt="image" src="https://github.com/user-attachments/assets/fc1a33f6-401c-4e5f-8865-de16452980f4" />
+
+---
