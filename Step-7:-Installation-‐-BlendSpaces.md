@@ -30,3 +30,12 @@ Burda gönderdiğiniz rotasyon blend spacese otomatik işlenecektir ben örnek a
 
 <img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/bb4c0118-4712-4c68-89a5-11d8386add41" />
 
+---
+
+Yukardaki ayarlara göre öernek BlendSpaces 3D Ayarları
+
+<img width="800" height="626" alt="image" src="https://github.com/user-attachments/assets/773348d6-0959-4a45-9715-1837d91cbb82" />
+
+Animasyon düzeni
+
+<img width="800" height="441" alt="image" src="https://github.com/user-attachments/assets/712e27d3-a4e0-4eff-b5e6-92e9969f33ce" />
