@@ -18,3 +18,7 @@ Bazı actörler örnek (At, motor) gibi binilebilir actörlerde blend spaces bir
 <img width="800" height="198" alt="image" src="https://github.com/user-attachments/assets/fc1a33f6-401c-4e5f-8865-de16452980f4" />
 
 ---
+
+After adding BPI_AnimBoneSettings, a new function named **Get Mounted Rotate** will appear under the Interfaces section. Open this function.
+
+<img width="800" height="149" alt="image" src="https://github.com/user-attachments/assets/b5201ab4-ec36-4908-858d-4219166c4838" />
