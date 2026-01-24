@@ -1,8 +1,11 @@
 # Installation – Functions
 
-Bu projenin içinde etkileşim sistemi bulunmamaktadır bu yüzden fonksiyonların amaçları aşağıda yazılmıştır örnek projede basit bir etkileşim sistemi mevcuttur lakin sizin projenizde bir etkileşim sistemi varsa kendi projenizdeki etkileşim sistemini kullanmanız daha iyi olacaktır;
+This project does **not** include a built-in interaction system.
+For that reason, the purpose of each function is explained below.
 
-Bu bölümde Possessable System içinde Blueprint’ten çağırabileceğiniz fonksiyonlar anlatılır.
+The sample project includes a **basic interaction system**, but if your own project already has one, it is recommended to use **your existing interaction system** instead.
+
+This section explains the functions that can be called from **Blueprint** within the **Possessable System**.
 
 ---
 
@@ -10,11 +13,12 @@ Bu bölümde Possessable System içinde Blueprint’ten çağırabileceğiniz fo
 
 ### **Enter**
 
-Seçtiğiniz karakteri (PlayerCharacter) belirtilen koltuğa oturtmaya / bindirmeye başlar.
+Starts seating / mounting the selected character (`PlayerCharacter`) into the specified seat.
 
-* `SeatId` verirseniz o koltuğa girmeyi dener.
-* `SeatId = None` (boş) verirseniz ve **Auto Pick Seat If None** açıksa ilk boş koltuğa yerleştirir.
-* `bSkipEntryExtras = true` ise “quick enter” mantığına gider (varsa Quick montage oynatır, yoksa direkt oturtur).
+* If `SeatId` is provided, the system attempts to enter that seat.
+* If `SeatId = None` and **Auto Pick Seat If None** is enabled, the system places the character in the first available seat.
+* If `bSkipEntryExtras = true`, the system uses **quick enter** logic
+  (plays the Quick montage if available, otherwise attaches instantly).
 
 <img width="500" height="200" alt="image" src="https://github.com/user-attachments/assets/02baa72a-7d64-4c85-9a62-8ee8cb8bfa10" />
 
@@ -22,9 +26,10 @@ Seçtiğiniz karakteri (PlayerCharacter) belirtilen koltuğa oturtmaya / bindirm
 
 ### **Exit Occupant**
 
-Belirtilen karakteri bulunduğu koltuktan indirir.
+Forces the specified character to exit the seat they are currently occupying.
 
-* `bSkipExitExtras = true` ise “quick exit” mantığına gider (varsa Quick exit montage, yoksa direkt çıkış).
+* If `bSkipExitExtras = true`, **quick exit** logic is applied
+  (plays the Quick Exit montage if available, otherwise exits instantly).
 
 <img width="500" height="189" alt="image" src="https://github.com/user-attachments/assets/214c8669-b5ba-4d95-8bfd-150da73a15ff" />
 
@@ -32,10 +37,10 @@ Belirtilen karakteri bulunduğu koltuktan indirir.
 
 ### **Exit Driver**
 
-Sadece “driver” koltuğundaki kişiyi araçtan indirir.
+Exits **only the driver** from the mount.
 
-* Genellikle **sürücü input’undan** (ör. E tuşu) çağrılır.
-* **Pawn Possess** modunda araçtan inmek için kullanılan en pratik node budur.
+* Usually called from **driver input** (e.g. pressing `E`).
+* In **Pawn Possess** mode, this is the most practical node for exiting the vehicle.
 
 <img width="500" height="179" alt="image" src="https://github.com/user-attachments/assets/64e3dc84-f18b-4078-9e42-9fb294661eff" />
 
@@ -43,9 +48,9 @@ Sadece “driver” koltuğundaki kişiyi araçtan indirir.
 
 ### **Change Seat For Self**
 
-Sürücü (driver) koltuğundaki pawn üzerinden seat değiştirmeyi dener.
+Attempts to change seats using the pawn currently in the **driver seat**.
 
-* Genellikle araç içi “koltuk değiştir” gibi senaryolarda kullanılır.
+* Typically used for in-vehicle seat switching scenarios.
 
 <img width="500" height="157" alt="image" src="https://github.com/user-attachments/assets/935e71c8-a0af-4e05-97f8-e67b46842232" />
 
@@ -53,10 +58,10 @@ Sürücü (driver) koltuğundaki pawn üzerinden seat değiştirmeyi dener.
 
 ### **Change Seat For Pawn**
 
-Belirtilen pawn’ı başka bir koltuğa geçirir.
+Moves the specified pawn to another seat.
 
-* `TargetSeatId` verirseniz o koltuğa geçer (boşsa).
-* `TargetSeatId = None` verirseniz sistem boş koltuklardan rastgele seçebilir (kurala göre).
+* If `TargetSeatId` is provided, the pawn switches to that seat (if available).
+* If `TargetSeatId = None`, the system may select a random empty seat (based on rules).
 
 <img width="500" height="176" alt="image" src="https://github.com/user-attachments/assets/c7ab341e-9848-4830-805d-1e1e19cdf5a6" />
 
@@ -64,9 +69,9 @@ Belirtilen pawn’ı başka bir koltuğa geçirir.
 
 ### **Is Seat Occupied**
 
-Verdiğiniz `PossessableSeatComponent` dolu mu boş mu kontrol eder.
+Checks whether the given `PossessableSeatComponent` is occupied.
 
-* UI göstermek, “bu koltuk dolu” uyarısı vermek gibi durumlarda kullanılır.
+* Commonly used for UI logic or “seat is occupied” warnings.
 
 <img width="500" height="148" alt="image" src="https://github.com/user-attachments/assets/f9935afc-06bc-4a7e-a192-97a332594b6a" />
 
@@ -74,9 +79,9 @@ Verdiğiniz `PossessableSeatComponent` dolu mu boş mu kontrol eder.
 
 ### **Can Exit Now**
 
-Karakterin o anda çıkış yapıp yapamayacağını kontrol eder.
+Checks whether the character is currently allowed to exit.
 
-* Karakter “enter animasyonu / pending enter” içindeyse çıkışı engellemek için kullanılır.
+* Used to block exits while the character is in **enter animation** or **pending enter** state.
 
 <img width="500" height="119" alt="image" src="https://github.com/user-attachments/assets/5c2d79f1-b49b-4e85-883b-d8649e0fa0a3" />
 
@@ -84,9 +89,10 @@ Karakterin o anda çıkış yapıp yapamayacağını kontrol eder.
 
 ### **Force Detach All Occupants**
 
-Mount actor patladı/öldü/yok oldu gibi senaryolarda **tüm koltuklardaki herkesin** (sürücü + yolcular) zorla indirilmesini sağlar.
+Forcibly detaches **all occupants** (driver + passengers).
 
-* Örn: araç explosion → herkes araçtan atılsın.
+* Intended for scenarios like mount destruction, death, or explosion.
+* Example: vehicle explodes → everyone is thrown out.
 
 <img width="500" height="145" alt="image" src="https://github.com/user-attachments/assets/6a868379-b410-4d95-9a86-61576ab62edd" />
 
@@ -94,11 +100,11 @@ Mount actor patladı/öldü/yok oldu gibi senaryolarda **tüm koltuklardaki herk
 
 ### **Send Enter Pressed Event**
 
-Mount üzerinde bir “EnterPressed” olayı yayınlar.
+Broadcasts an `"EnterPressed"` event on the mount.
 
-* Multiplayer’da server üzerinden multicast olur.
-* `OnSeatEvent` event’ini dinleyen blueprint’ler bu olayı yakalayabilir.
-* UI/interaction sistemlerinde “E’ye basıldı” bilgisini mount’a duyurmak için kullanılır.
+* Multicasts from the server in multiplayer.
+* Blueprints listening to **OnSeatEvent** can capture this.
+* Useful for forwarding interaction input (e.g. “E pressed”) to the mount.
 
 <img width="500" height="167" alt="image" src="https://github.com/user-attachments/assets/8119b9d1-f111-45f5-85d9-cdf775e7a9db" />
 
@@ -106,8 +112,8 @@ Mount üzerinde bir “EnterPressed” olayı yayınlar.
 
 ### **Get Driver Character**
 
-Sadece **Pawn Possess** modunda anlamlıdır.
-Şu an aracı gerçekten süren karakteri döner (possession gerçekleşmiş driver).
+Only meaningful in **Pawn Possess** mode.
+Returns the character that is **actually driving** the mount (after possession).
 
 <img width="500" height="92" alt="image" src="https://github.com/user-attachments/assets/4fa5c292-3409-43db-ab55-49a3677e4d5d" />
 
@@ -117,9 +123,9 @@ Sadece **Pawn Possess** modunda anlamlıdır.
 
 ### **Is Seated**
 
-Karakter şu anda bir mount üzerinde mi kontrol eder.
+Checks whether the character is currently seated on a mount.
 
-* True ise karakter bir koltuktadır.
+* `true` means the character occupies a seat.
 
 <img width="500" height="113" alt="image" src="https://github.com/user-attachments/assets/a0cca864-7bf2-440b-be58-050897476a4a" />
 
@@ -127,10 +133,10 @@ Karakter şu anda bir mount üzerinde mi kontrol eder.
 
 ### **Request Exit**
 
-Karakterin kendi üzerinden çıkış istemesini sağlar.
+Requests an exit from the character side.
 
-* Karakter oturuyorsa, mount’taki PossessableComponent’e exit isteği gönderir.
-* `bSkipExitExtras = true` ise quick exit davranışı uygulanır.
+* If the character is seated, it sends an exit request to the mount’s `PossessableComponent`.
+* If `bSkipExitExtras = true`, quick exit behavior is applied.
 
 <img width="500" height="168" alt="image" src="https://github.com/user-attachments/assets/ec92cff8-95e4-4108-bbb4-50c6e46e8ae5" />
 
@@ -138,24 +144,24 @@ Karakterin kendi üzerinden çıkış istemesini sağlar.
 
 ### **Change Seat**
 
-Karakterin bulunduğu mount içinde başka bir koltuğa geçmesini ister.
+Requests a seat change within the current mount.
 
-* `TargetSeatId` ile hedef koltuk seçilir. 
-* None seçilirse random bir boş bir koltuğa geçer
+* `TargetSeatId` selects the destination seat.
+* If `None`, the system moves the character to a random available seat.
 
 <img width="500" height="153" alt="image" src="https://github.com/user-attachments/assets/3a2f9c67-b219-4eaf-a24e-077110c8109e" />
 
 ---
 
-CharacterSeatHandler – Blueprint’ten Okunan State’ler (Fonksiyon Değil)
+## CharacterSeatHandler – Read-Only States (Not Functions)
 
-Bunlar fonksiyon değil, Blueprint’te Read Only olarak okunan değişkenlerdir:
+These are **not functions**, but **read-only variables** exposed to Blueprint.
 
-bCanUseWeapons
+### **bCanUseWeapons**
 
-Karakterin şu anki koltukta silah kullanıp kullanamayacağını belirtir.
+Indicates whether the character can use weapons in the current seat.
 
-Değer, oturulan PossessableSeatComponent içindeki bCanUseWeapons ayarından gelir.
+* The value comes from the `bCanUseWeapons` setting on the active `PossessableSeatComponent`.
 
 <img width="500" height="99" alt="image" src="https://github.com/user-attachments/assets/68e478cd-6604-49df-b464-47b65ad8f460" />
 
@@ -163,10 +169,10 @@ Değer, oturulan PossessableSeatComponent içindeki bCanUseWeapons ayarından ge
 
 ### **Clear Seat Anim Data**
 
-Karakterde tutulan seat animasyon verilerini sıfırlar.
+Resets seat-related animation data stored on the character.
 
-* Genelde sistem exit sırasında otomatik temizler.
-* Manuel reset gerektiğinde kullanılabilir.
+* Usually cleared automatically during exit.
+* Can be used manually if a forced reset is needed.
 
 <img width="500" height="135" alt="image" src="https://github.com/user-attachments/assets/f47a4aa6-31b2-4ac3-b306-7d9837f5eaf6" />
 
@@ -174,11 +180,20 @@ Karakterde tutulan seat animasyon verilerini sıfırlar.
 
 ## PossessableSeatComponent (Seat)
 
-> Not: SeatComponent genellikle “fonksiyon çağırılan” bir şey değil, daha çok **ayar yapılan** bir component’tir.
-> Blueprint’te daha çok `Is Seat Occupied` gibi fonksiyonlara “Target Seat” olarak verilir.
+> **Note:**
+> `PossessableSeatComponent` is usually **not something you call functions on**.
+> It is primarily a **configuration component**.
+>
+> In Blueprint, it is mostly passed as a reference to functions such as **Is Seat Occupied**.
 
 ---
 
-> Ayrıca bütün bu işlemler örnek projede mevcut isterseniz örnek projeyi indirip kodları kopyalarsınız isterseniz bakıp nasıl yapıldığını görebilirsiniz
+> **Note:**
+> All of these features are included in the sample project.
+> You can download the sample project to copy the Blueprints or inspect them directly.
 
-> Bu dökümanda anlatılandan daha fazlası var projede sadece herşeyi böyle detaylı anlatmak işleri karıştırabilir örnek projeyi inceleyebilir yada isterseniz bizimle discord sunucumuz üzerinden ulaşıp tartışabilirsiniz
+> The project contains more functionality than what is described in this document.
+> Everything is not documented in full detail to avoid unnecessary complexity.
+> You can explore the sample project further, or reach out via our Discord server to discuss advanced use cases.
+
+---
