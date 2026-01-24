@@ -1,13 +1,25 @@
-## Installation ‐ BlendSpaces
+## Installation – Blend Spaces
 
-> Eğer sadece Idle animasyomumu kullanacaksanız blend spaces bölümünü boş bırakabilirsiniz
+> If you plan to use **only an Idle animation**, you can leave the Blend Spaces section empty.
 
-Koltuklar blend spaces desteklidir tabi burdaki blend spacesleri kullanmak zorunda değilsiniz sadece Idle animasyonunu kullanabilirsiniz 
-Bazı actörler örnek (At, motor) gibi binilebilir actörlerde blend spaces biraz daha gerçekçilik katabilir sağa sola dönmede veya hızlanma yavaşlama gibi durumlarda karakterinizin actör üzerindeki hareketlerini ayarlamak için kullanılır 
-İsterseniz Blend Spaces1D veya Blend Spaces3D kullanabilirsiniz Koltuktaki blend spaces ikisinide destekler eğer Blend Spaces3D kullanacaksanız rotasyonu actörün içinden göndermeniz gerekiyor ben aşağıda örnek rotasyon göndermeyi aşağıda gösteriyorum siz projenizdeki actöre göre istediğiniz rotasyonu gönderebilirsiniz
+Seats support **Blend Spaces**, but using them is **optional**.
+You can rely solely on an Idle animation if that fits your use case.
+
+For certain rideable actors (e.g. **horses, motorcycles**), Blend Spaces can significantly improve realism—especially for:
+
+* Turning left / right
+* Acceleration and deceleration
+* Adjusting the character’s pose relative to the mounted actor’s movement
+
+You can use either **Blend Space 1D** or **Blend Space 3D**.
+The seat system supports **both**.
+
+If you use **Blend Space 3D**, you must send rotation data from the mounted actor.
+Below is an example of how to send rotation values—you can adapt this logic based on your own actor.
 
 <img width="800" height="120" alt="image" src="https://github.com/user-attachments/assets/d204c723-7726-4e48-bc76-ff35041a9ce2" />
 
+---
 
 ## Installation
 
@@ -20,22 +32,33 @@ Bazı actörler örnek (At, motor) gibi binilebilir actörlerde blend spaces bir
 
 ---
 
-After adding BPI_AnimBoneSettings, a new function named **Get Mounted Rotate** will appear under the Interfaces section. Open this function.
+After adding **BPI_AnimBoneSettings**, a new function named **Get Mounted Rotate** will appear under the **Interfaces** section.
+Open this function.
 
 <img width="800" height="149" alt="image" src="https://github.com/user-attachments/assets/b5201ab4-ec36-4908-858d-4219166c4838" />
 
 ---
 
-Burda gönderdiğiniz rotasyon blend spacese otomatik işlenecektir ben örnek actörün hızına göre rotasyonu gönderiyorum aşağıdaki resimdeki gibi yapabilirsiniz
+The rotation you return from this function is automatically processed by the Blend Space.
+
+In this example, rotation values are calculated based on the actor’s speed, but you can generate and send any rotation logic that fits your actor.
 
 <img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/bb4c0118-4712-4c68-89a5-11d8386add41" />
 
 ---
 
-Yukardaki ayarlara göre öernek BlendSpaces 3D Ayarları
+### Example Blend Space 3D Settings
+
+Based on the rotation values sent above, an example **Blend Space 3D** configuration looks like this:
 
 <img width="800" height="626" alt="image" src="https://github.com/user-attachments/assets/773348d6-0959-4a45-9715-1837d91cbb82" />
 
-Animasyon düzeni
+---
+
+### Animation Graph Setup
+
+Below is an example of how the animations are arranged inside the Animation Blueprint:
 
 <img width="800" height="441" alt="image" src="https://github.com/user-attachments/assets/712e27d3-a4e0-4eff-b5e6-92e9969f33ce" />
+
+---
