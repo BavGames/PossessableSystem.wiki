@@ -4,9 +4,11 @@ Welcome to the **Ultimate Lobby System** wiki!
 
 ## What Is Ultimate Lobby System?
 
-**Ultimate Lobby System** is a powerful, server-authoritative lobby framework for Unreal Engine, built for both **single-player** and **multiplayer** games. It is designed to be lightweight, highly optimized, and fully compatible with **Blueprints**, allowing you to create professional AAA-style lobby experiences with minimal setup.
+**Ultimate Lobby System** is a complete, multiplayer-ready lobby framework for Unreal Engine, built with performance and clean Blueprint integration in mind. It provides a fully **server-authoritative** lobby flow with advanced slot management, ready system, waiting queue logic, host start countdown, fade screen transitions, kick support, and an optimized built-in chat system.
 
-> A complete lobby solution — slots, ready system, queue system, host start flow, and clean UI events.
+It is designed for both **prototyping** and **production-ready** projects, making it easy to create AAA-style lobbies with minimal setup.
+
+> A full lobby solution — ready system, slot allocation, queue support, chat, countdown travel, and clean UI events.
 
 <br>
 
@@ -25,26 +27,39 @@ Welcome to the **Ultimate Lobby System** wiki!
 * **Network Support:** Fully supported (Server-authoritative, Multiplayer & Single Player)
 * **Programming Language:** C++ (with full Blueprint integration)
 * **Blueprint Support:** Yes (BlueprintCallable / BlueprintAssignable APIs)
-* **Replication:** Yes (Lobby slots, ready states, queue sync, countdown sync, server travel flow)
+* **Replication:** Yes (slot sync, ready states, waiting list sync, countdown sync, server travel flow, chat messages)
 * **Multiplayer Ready:** Yes (Listen Server & Dedicated Server compatible)
 
 ### Core Features
 
 * Fully server-authoritative lobby logic
 * Automatic lobby slot assignment system
-* Supports **Primary Slot** (host / main player seat)
-* Nearest slot selection logic (smart slot distribution)
+* Supports **Primary Slot** (Host / Main player seat)
+* Smart slot distribution (nearest free slot selection)
+* Fully replicated player name + unique ID sync
 * Ready / Not Ready system with instant UI update events
-* Built-in **No Slot Queue System** (waiting players list)
-* FIFO queue logic (auto fills empty slots when someone leaves)
-* Automatic queue sync for all clients
+* Late join safe replication (player info + ready state updates correctly)
+* Built-in **No Slot Waiting Queue System**
+* FIFO waiting list logic (automatically fills empty slots)
+* Full sync + incremental sync support for waiting players list
 * Host Start Game system with countdown support
-* Countdown tick replication to all clients (UI friendly)
+* Countdown tick replication for all clients (UI friendly)
 * Optional fade screen support before server travel
 * ServerTravel system with `?listen` support
 * Post-login and post-logout message broadcasting
-* Kick system support with customizable kick message popup
-* Late join safe replication (player info + ready states update correctly)
+* Kick system support with custom kick popup message support
+* LocalPlayerSubsystem-based kick message storage (safe travel message handling)
+
+### Built-in Multiplayer Chat System
+
+* Fully replicated server-authoritative chat system
+* Supports **Global Chat**
+* Supports **Nearby Chat** (distance-based filtering)
+* Supports **Team Chat** (TeamID based filtering)
+* Optimized widget pooling system for chat messages (no widget spam)
+* Automatic message cleanup with timer-based pool return
+* Customizable chat UI with Blueprint events
+* Minimal network overhead (only sends required message payload)
 
 ### Components Included
 
@@ -52,8 +67,12 @@ Welcome to the **Ultimate Lobby System** wiki!
 * `LobbyPlayerController`
 * `LobbyPlayerState`
 * `LobbyPoint`
+* `LobbyCameraActor`
 * `LobbySubsystem`
-* `FWaitingPlayerInfo` (Queue Player Info Struct)
+* `ChatComponent`
+* `ChatWidget`
+* `ChatMsg`
+* `FWaitingPlayerInfo` (Waiting Queue Struct)
 
 ### Intended Use Cases
 
@@ -63,6 +82,7 @@ Welcome to the **Ultimate Lobby System** wiki!
 * Ready check / pre-game preparation scenes
 * Party / room-based systems
 * Dedicated server lobby frameworks
+* Pre-match social hubs
 * Any game requiring a modern lobby workflow
 
 ### Performance
@@ -71,9 +91,10 @@ Welcome to the **Ultimate Lobby System** wiki!
 * Low replication cost (only replicates required lobby state)
 * No unnecessary RPC spam
 * Optimized slot + queue logic
+* Widget pooling system to reduce UI allocations and improve performance
 
 ---
 
-Ultimate Lobby System is suitable for both **rapid prototyping** and **production-ready** projects, providing a clean API, reliable replication, and an easy Blueprint-driven UI workflow.
+Ultimate Lobby System is suitable for both **rapid prototyping** and **production-ready** projects, offering a clean API, reliable replication, and a flexible Blueprint-driven UI workflow.
 
 ---
